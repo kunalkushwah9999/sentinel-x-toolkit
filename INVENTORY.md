@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Active: 254 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
+# SENTINEL-X Script Inventory (Active: 269 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -20,8 +20,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 45 | 45 | 0 | 0 | 0 |
-| **Total** | | **265** | **254** | **0** | **0** | **11** |
+| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 60 | 60 | 0 | 0 | 0 |
+| **Total** | | **280** | **269** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -303,7 +303,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
 | 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
 
-## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (45 — Defensive/Offline/Static)
+## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (60 — Defensive/Offline/Static)
 
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
@@ -352,3 +352,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 43 | `csp_nonce_and_dom_xss_sink_correlator.py` | Offline | Correlates weakened CSP `script-src` policies with React/Vue/Angular/Jinja/EJS/HBS raw-HTML sinks | Tested |
 | 44 | `agent_triage_bundle_builder.py` | Offline | Merges SENTINEL-X JSON/SARIF reports into a secret-scrubbed, prioritized, AI/CI-ready triage bundle | Tested |
 | 45 | `burp_issue_to_sentinelx_converter.py` | Offline | Safe `defusedxml` Burp XML `<issues>` converter to normalized redacted SENTINEL-X JSON (`potential`) | Tested |
+| 46 | `django_settings_security_auditor.py` | Offline | Django `settings.py` AST security auditor (`DEBUG`, `ALLOWED_HOSTS`, cookies, HSTS, hashers, redacted secret) | Tested |
+| 47 | `flask_fastapi_config_security_auditor.py` | Offline | Flask/FastAPI config auditor (`debug=True`, `SECRET_KEY`, CSRF, wildcard CORS+creds, `TrustedHostMiddleware`) | Tested |
+| 48 | `api_key_header_exposure_har_auditor.py` | Offline | HAR API key/token transport auditor (query params, plaintext HTTP, cross-host reuse, `no-store`, redacted) | Tested |
+| 49 | `burp_scope_json_auditor.py` | Offline | Burp Suite Target Scope JSON auditor (unanchored/broad regexes, HTTP rules, missing safety excludes) | Tested |
+| 50 | `cvss31_base_score_calculator.py` | Offline | Deterministic FIRST CVSS v3.1 Base Score calculator and inflated-severity sanity checker | Tested |
+| 51 | `vulnerability_report_lint_checker.py` | Offline | Pentest/bounty report draft linter (required sections + raw JWT/Bearer/AWS/Cookie secret-leak guard) | Tested |
+| 52 | `engagement_scope_matrix_auditor.py` | Offline | Scope-policy governance validator (auth ref, window, exclusions, rate limits, synthetic test accounts) | Tested |
+| 53 | `html_template_autoescape_auditor.py` | Offline | Template autoescape bypass auditor (Jinja2, Django, Go `text/template`, Rails, Handlebars, Pug) | Tested |
+| 54 | `sql_orm_raw_query_ast_auditor.py` | Offline | Multi-language ORM raw-SQL escape-hatch auditor (Django, SQLAlchemy, Prisma, Sequelize, Rails) | Tested |
+| 55 | `redirect_uri_open_redirect_code_auditor.py` | Offline | Server-side open-redirect handler auditor (Flask, Django, FastAPI, Express, PHP, Rails, Go) | Tested |
+| 56 | `cookie_jar_attribute_diff_auditor.py` | Offline | `Set-Cookie` security-attribute regression diff auditor (Secure/HttpOnly/SameSite/Domain, redacted) | Tested |
+| 57 | `openapi_unused_security_scheme_auditor.py` | Offline | OpenAPI `securitySchemes` auditor (query apiKey, legacy OAuth flows, HTTP URLs, unused/undefined refs) | Tested |
+| 58 | `http_security_txt_and_headers_matrix.py` | Offline | Multi-host HTTP security-header posture matrix and cross-subdomain drift comparator | Tested |
+| 59 | `finding_retest_checklist_generator.py` | Offline | Converts SENTINEL-X JSON/triage bundles into SLA-tagged remediation retest & closure checklists | Tested |
+| 60 | `webapp_pentest_project_orchestrator.py` | Offline | Runs local offline SENTINEL-X auditors into one consolidated redacted `triage_bundle.json` (zero network) | Tested |
