@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Active: 330 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
+# SENTINEL-X Script Inventory (Active: 345 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -20,8 +20,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 121 | 121 | 0 | 0 | 0 |
-| **Total** | | **341** | **330** | **0** | **0** | **11** |
+| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 136 | 136 | 0 | 0 | 0 |
+| **Total** | | **356** | **345** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -303,7 +303,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
 | 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
 
-## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (121 — Defensive/Offline/Static)
+## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (136 — Defensive/Offline/Static)
 
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
@@ -428,3 +428,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 119 | `well_known_exposure_catalog_auditor.py` | Offline | Offline HAR/JSON HTTP 200 sensitive-path exposure auditor (detects SPA HTML fallbacks) | Tested |
 | 120 | `apache_tomcat_web_xml_auditor.py` | Offline | Safe `defusedxml` Tomcat `web.xml` auditor (cookie flags, timeout, error-pages, method constraints) | Tested |
 | 121 | `api_soap_rest_graphql_inventory_unifier.py` | Offline | Multi-protocol REST (OpenAPI) + GraphQL (SDL) + SOAP (WSDL) unified API inventory builder | Tested |
+| 122 | `waf_access_log_anomaly_reviewer.py` | Offline | Web/WAF access-log anomaly reviewer (auth bursts, 5xx spikes, sensitive paths, IP-hashed) | Tested |
+| 123 | `sigma_like_web_rule_validator.py` | Offline | Safe YAML linter for Sigma-style web/API detection rules (refs, levels, bare wildcards) | Tested |
+| 124 | `grpc_auth_interceptor_code_auditor.py` | Offline | Static gRPC server TLS, reflection, and unary/stream auth-interceptor auditor | Tested |
+| 125 | `trpc_procedure_authz_auditor.py` | Offline | Static tRPC procedure authz (`publicProcedure.mutation`) and `.input()` schema auditor | Tested |
+| 126 | `supabase_rls_policy_sql_auditor.py` | Offline | Supabase/PostgreSQL RLS SQL migration auditor (`ENABLE RLS`, `USING(true)`, `SECURITY DEFINER`) | Tested |
+| 127 | `firebase_firestore_rules_auditor.py` | Offline | Firebase Firestore/Storage `.rules` auditor (`if true`, missing owner check, test-mode dates) | Tested |
+| 128 | `hasura_graphql_metadata_permission_auditor.py` | Offline | Hasura metadata YAML/JSON permission auditor (`anonymous`, `*` columns, empty write filters) | Tested |
+| 129 | `keycloak_auth0_oidc_config_auditor.py` | Offline | Keycloak/Auth0/OIDC realm/client JSON auditor (`sslRequired`, wildcards, implicit, ROPC, PKCE) | Tested |
+| 130 | `electron_desktop_webview_security_auditor.py` | Offline | Electron webview auditor (`nodeIntegration`, `contextIsolation`, `webSecurity`, `openExternal`) | Tested |
+| 131 | `tauri_webview_config_auditor.py` | Offline | Tauri `tauri.conf.json` CSP and `shell`/`fs`/`http` allowlist auditor | Tested |
+| 132 | `stripe_razorpay_webhook_config_auditor.py` | Offline | Stripe/Razorpay webhook SDK signature, raw-body, and event-ID deduplication auditor | Tested |
+| 133 | `caddy_traefik_proxy_security_auditor.py` | Offline | Caddyfile and Traefik config auditor (`api.insecure`, TLS skip-verify, `browse`, `auto_https`) | Tested |
+| 134 | `api_rate_limit_header_consistency_auditor.py` | Offline | Offline HAR rate-limit header hygiene and `429 Retry-After` auditor (no flooding) | Tested |
+| 135 | `openapi_webhook_callback_ssrf_auditor.py` | Offline | OpenAPI webhook/callback URL-property `format: uri` / HTTPS pattern & signature auditor | Tested |
+| 136 | `security_control_coverage_scorer.py` | Offline | 10-domain defensive security-control scorecard builder (JSON + Markdown) | Tested |
