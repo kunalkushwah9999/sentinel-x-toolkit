@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Target: 205 Distinct Scripts)
+# SENTINEL-X Script Inventory (Active Target: 209 Web/App/Mobile Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -6,20 +6,21 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 
 ## Summary
 
-| Category | Directory | Target | Tested | Tested | Planned |
-|---|---|---:|---:|---:|---:|
-| Passive Reconnaissance and Asset Analysis | `scripts/01_passive_recon/` | 20 | 8 | 0 | 12 |
-| HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 9 | 0 | 16 |
-| Network and TLS Security Analysis | `scripts/03_network_tls/` | 15 | 6 | 0 | 9 |
-| API Security and OpenAPI Analysis | `scripts/04_api_openapi/` | 25 | 8 | 0 | 17 |
-| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 6 | 0 | 14 |
-| JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 4 | 0 | 11 |
-| Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 9 | 0 | 11 |
-| Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 8 | 0 | 12 |
-| Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 8 | 0 | 7 |
-| Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 4 | 0 | 11 |
-| Original Python Security Utilities | `scripts/11_utilities/` | 15 | 5 | 0 | 10 |
-| **Total** | | **205** | **75** | **0** | **130** |
+| Category | Directory | Target | Tested | Implemented | Planned | N/A |
+|---|---|---:|---:|---:|---:|---:|
+| Passive Reconnaissance and Asset Analysis | `scripts/01_passive_recon/` | 20 | 8 | 0 | 12 | 0 |
+| HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 13 | 0 | 12 | 0 |
+| Network and TLS Security Analysis | `scripts/03_network_tls/` | 15 | 6 | 0 | 9 | 0 |
+| API Security and OpenAPI Analysis | `scripts/04_api_openapi/` | 25 | 11 | 0 | 14 | 0 |
+| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 7 | 0 | 13 | 0 |
+| JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 4 | 0 | 11 | 0 |
+| Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 9 | 0 | 0 | 11 |
+| Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 8 | 0 | 12 | 0 |
+| Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 8 | 0 | 7 | 0 |
+| Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 4 | 0 | 11 | 0 |
+| Original Python Security Utilities | `scripts/11_utilities/` | 15 | 5 | 0 | 10 | 0 |
+| Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 7 | 0 | 8 | 0 |
+| **Total** | | **220** | **90** | **0** | **119** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -55,9 +56,9 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 3 | `cors_config_auditor.py` | Offline | Audit captured CORS request/response headers for risky policies | Tested |
 | 4 | `hsts_preload_checker.py` | Offline | Validate HSTS header eligibility for browser preload lists | Tested |
 | 5 | `cache_control_auditor.py` | Offline | Flag cacheable headers on authenticated/sensitive captured responses | Tested |
-| 6 | `referrer_policy_auditor.py` | Offline | Evaluate Referrer-Policy strings across captured responses | Planned |
-| 7 | `permissions_policy_auditor.py` | Offline | Audit Permissions-Policy feature allowlists for over-broad grants | Planned |
-| 8 | `coop_coep_corp_auditor.py` | Offline | Check cross-origin isolation header combinations | Planned |
+| 6 | `referrer_policy_auditor.py` | Offline | Evaluate Referrer-Policy strings across captured responses | Tested |
+| 7 | `permissions_policy_auditor.py` | Offline | Audit Permissions-Policy feature allowlists for over-broad grants | Tested |
+| 8 | `coop_coep_corp_auditor.py` | Offline | Check cross-origin isolation header combinations | Tested |
 | 9 | `redirect_chain_auditor.py` | Offline/Scoped | Audit redirect hops for HTTP downgrades and cross-domain hops | Planned |
 | 10 | `http_methods_policy_checker.py` | Offline | Review `Allow` / `Access-Control-Allow-Methods` exposures | Planned |
 | 11 | `error_page_leak_detector.py` | Offline | Scan captured HTTP error bodies for stack traces and framework paths | Tested |
@@ -67,7 +68,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 15 | `html_form_security_auditor.py` | Offline | Audit HTML forms for HTTPS action, autocomplete, and CSRF token hints | Tested |
 | 16 | `mixed_content_detector.py` | Offline | Detect `http://` subresource references in HTTPS HTML captures | Tested |
 | 17 | `iframe_sandbox_auditor.py` | Offline | Review `<iframe>` tags for missing or unsafe `sandbox` attributes | Planned |
-| 18 | `clickjacking_defense_checker.py` | Offline | Compare `X-Frame-Options` vs CSP `frame-ancestors` conflicts | Planned |
+| 18 | `clickjacking_defense_checker.py` | Offline | Compare `X-Frame-Options` vs CSP `frame-ancestors` conflicts | Tested |
 | 19 | `http_header_injection_sanitizer_check.py` | Offline | Check exported header configs for CRLF/unsafe dynamic formatting patterns | Planned |
 | 20 | `open_redirect_config_auditor.py` | Offline | Analyze redirect allowlists and route configs for suffix/prefix pitfalls | Planned |
 | 21 | `vhost_header_diff_analyzer.py` | Offline | Compare response metadata across captured host-header fixtures | Planned |
@@ -104,8 +105,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 2 | `openapi_bola_surface_mapper.py` | Offline | Inventory object-ID parameters and ownership-boundary review points | Tested |
 | 3 | `openapi_mass_assignment_checker.py` | Offline | Flag writable sensitive properties in POST/PUT/PATCH request schemas | Tested |
 | 4 | `openapi_excessive_data_checker.py` | Offline | Detect broad response DTOs and PII-like fields across OpenAPI ops | Planned |
-| 5 | `openapi_rate_limit_coverage.py` | Offline | Report endpoints missing 429 responses and rate-limit headers | Planned |
-| 6 | `openapi_schema_strictness_linter.py` | Offline | Check maxLength, pattern, enum, format, and additionalProperties bounds | Planned |
+| 5 | `openapi_rate_limit_coverage.py` | Offline | Report endpoints missing 429 responses and rate-limit headers | Tested |
+| 6 | `openapi_schema_strictness_linter.py` | Offline | Check maxLength, pattern, enum, format, and additionalProperties bounds | Tested |
 | 7 | `openapi_spec_diff_security.py` | Offline | Diff two OpenAPI versions to catch auth removals and new unauth routes | Tested |
 | 8 | `openapi_version_sprawl_detector.py` | Offline | Identify parallel v1/v2/beta routes and shadow-API indicators | Planned |
 | 9 | `openapi_auth_matrix_exporter.py` | Offline | Export route-to-OAuth-scope/role matrix for access-control review | Tested |
@@ -114,7 +115,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 12 | `openapi_file_upload_checker.py` | Offline | Flag multipart upload endpoints missing MIME/size constraints | Planned |
 | 13 | `graphql_sdl_security_linter.py` | Offline | Audit GraphQL `.graphql` SDL files for auth directives and sensitive fields | Tested |
 | 14 | `graphql_introspection_json_auditor.py` | Offline | Analyze exported introspection JSON for overly exposed mutations/fields | Planned |
-| 15 | `graphql_query_complexity_analyzer.py` | Offline | Measure nesting depth, aliases, and batch risk on sample GraphQL queries | Planned |
+| 15 | `graphql_query_complexity_analyzer.py` | Offline | Measure nesting depth, aliases, and batch risk on sample GraphQL queries | Tested |
 | 16 | `grpc_proto_security_linter.py` | Offline | Inspect `.proto` definitions for sensitive fields, reflection hints, and validation | Planned |
 | 17 | `postman_collection_auditor.py` | Offline | Audit Postman collections for hardcoded tokens, HTTP URLs, and auth hygiene | Planned |
 | 18 | `har_api_inventory_builder.py` | Offline | Extract REST endpoints, methods, status codes, and headers from HAR files | Tested |
@@ -135,7 +136,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 3 | `jwks_key_policy_auditor.py` | Offline | Audit JWKS JSON files for weak keys, missing `kid`, or unsafe `use`/`alg` | Tested |
 | 4 | `oidc_discovery_auditor.py` | Offline/Scoped | Audit `.well-known/openid-configuration` for PKCE, HTTP URLs, weak algs | Tested |
 | 5 | `oauth_flow_config_auditor.py` | Offline | Flag implicit/ROPC grant types, wildcard redirect URIs, and missing PKCE | Tested |
-| 6 | `oauth_redirect_uri_validator.py` | Offline | Inspect redirect URI allowlists for wildcards, HTTP, or open schemes | Planned |
+| 6 | `oauth_redirect_uri_validator.py` | Offline | Inspect redirect URI allowlists for wildcards, HTTP, or open schemes | Tested |
 | 7 | `saml_metadata_auditor.py` | Offline | Safely parse SAML metadata XML (defused) for expiry, SHA-1, HTTP ACS | Tested |
 | 8 | `password_policy_auditor.py` | Offline | Evaluate password policy configs against NIST SP 800-63B / OWASP baselines | Planned |
 | 9 | `password_hash_config_checker.py` | Offline | Review Argon2/bcrypt/scrypt/PBKDF2 parameters in configs/code | Planned |
@@ -171,7 +172,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 14 | `js_graphql_query_extractor.py` | Offline | Extract embedded GraphQL operations from JS bundles for schema review | Planned |
 | 15 | `html_meta_security_auditor.py` | Offline | Audit HTML `<meta>` tags (CSP, referrer, refresh redirects, viewport) | Planned |
 
-## 7. Cloud and Infrastructure Configuration Auditing (20)
+## 7. Cloud and Infrastructure Configuration Auditing (20 — paused per user focus on Web/App/Mobile)
 
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
@@ -179,22 +180,22 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 2 | `docker_compose_auditor.py` | Offline | Audit `docker-compose.yml` for `privileged`, host net, socket mounts | Tested |
 | 3 | `k8s_pod_security_auditor.py` | Offline | Audit Kubernetes YAML against Pod Security Standards (baseline/restricted) | Tested |
 | 4 | `k8s_rbac_auditor.py` | Offline | Flag wildcard verbs/resources and cluster-admin bindings in K8s RBAC YAML | Tested |
-| 5 | `k8s_network_policy_checker.py` | Offline | Identify namespaces/workloads lacking NetworkPolicy ingress/egress rules | Planned |
-| 6 | `k8s_secret_env_auditor.py` | Offline | Check manifests for literal env secrets vs `secretKeyRef`/CSI stores | Planned |
-| 7 | `k8s_ingress_tls_auditor.py` | Offline | Verify Ingress specs enforce TLS, secure annotations, and valid hosts | Planned |
-| 8 | `helm_values_security_linter.py` | Offline | Scan Helm `values.yaml` for unsafe defaults and plaintext endpoints | Planned |
+| 5 | `k8s_network_policy_checker.py` | Offline | Identify namespaces/workloads lacking NetworkPolicy ingress/egress rules | Not Applicable |
+| 6 | `k8s_secret_env_auditor.py` | Offline | Check manifests for literal env secrets vs `secretKeyRef`/CSI stores | Not Applicable |
+| 7 | `k8s_ingress_tls_auditor.py` | Offline | Verify Ingress specs enforce TLS, secure annotations, and valid hosts | Not Applicable |
+| 8 | `helm_values_security_linter.py` | Offline | Scan Helm `values.yaml` for unsafe defaults and plaintext endpoints | Not Applicable |
 | 9 | `terraform_s3_policy_auditor.py` | Offline | Flag public ACLs, missing encryption, and wildcard bucket policies in TF | Tested |
 | 10 | `terraform_sg_auditor.py` | Offline | Flag `0.0.0.0/0` ingress on admin/DB ports in Terraform configs | Tested |
-| 11 | `terraform_iam_policy_auditor.py` | Offline | Audit IAM JSON/TF policies for `*:*` actions and PassRole risks | Planned |
-| 12 | `terraform_state_secret_checker.py` | Offline | Check `.tfstate` snapshots offline for sensitive attribute key names (redacted) | Planned |
+| 11 | `terraform_iam_policy_auditor.py` | Offline | Audit IAM JSON/TF policies for `*:*` actions and PassRole risks | Not Applicable |
+| 12 | `terraform_state_secret_checker.py` | Offline | Check `.tfstate` snapshots offline for sensitive attribute key names (redacted) | Not Applicable |
 | 13 | `aws_iam_policy_linter.py` | Offline | Standalone IAM JSON policy auditor with least-privilege findings | Tested |
-| 14 | `azure_nsg_export_auditor.py` | Offline | Audit exported Azure NSG rule JSON for broad inbound access | Planned |
-| 15 | `gcp_iam_binding_auditor.py` | Offline | Audit exported GCP IAM bindings for `allUsers`/`allAuthenticatedUsers` | Planned |
+| 14 | `azure_nsg_export_auditor.py` | Offline | Audit exported Azure NSG rule JSON for broad inbound access | Not Applicable |
+| 15 | `gcp_iam_binding_auditor.py` | Offline | Audit exported GCP IAM bindings for `allUsers`/`allAuthenticatedUsers` | Not Applicable |
 | 16 | `github_actions_workflow_auditor.py` | Offline | Audit `.github/workflows/*.yml` for unpinned actions, `pull_request_target`, permissions | Tested |
-| 17 | `ci_cd_secret_exposure_checker.py` | Offline | Check CI configs for echoed secrets or unsafe untrusted interpolation | Planned |
+| 17 | `ci_cd_secret_exposure_checker.py` | Offline | Check CI configs for echoed secrets or unsafe untrusted interpolation | Not Applicable |
 | 18 | `nginx_security_config_auditor.py` | Offline | Audit `nginx.conf` for `autoindex`, weak TLS, server_tokens, timeouts | Tested |
-| 19 | `systemd_unit_hardening_auditor.py` | Offline | Score systemd service files for sandboxing directives (`NoNewPrivileges`, etc.) | Planned |
-| 20 | `env_file_hygiene_auditor.py` | Offline | Check `.env.example` / deployment env specs for debug flags and secrets | Planned |
+| 19 | `systemd_unit_hardening_auditor.py` | Offline | Score systemd service files for sandboxing directives (`NoNewPrivileges`, etc.) | Not Applicable |
+| 20 | `env_file_hygiene_auditor.py` | Offline | Check `.env.example` / deployment env specs for debug flags and secrets | Not Applicable |
 
 ## 8. Source Code, Dependency and Secret Analysis (20)
 
@@ -280,3 +281,23 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 13 | `archive_zip_slip_inspector.py` | Offline | Inspect `.zip`/`.tar` member paths for traversal or bombs without extracting | Tested |
 | 14 | `regex_redos_heuristic_linter.py` | Offline | Flag potentially catastrophic backtracking patterns in regex lists | Planned |
 | 15 | `report_bundle_packager.py` | Offline | Bundle reports, inventory snapshots, and manifests cleanly with checksums | Planned |
+
+## 12. Mobile Application Security Analysis — Android & iOS (15)
+
+| # | Script | Mode | Purpose | Status |
+|---|---|---|---|---|
+| 1 | `android_manifest_auditor.py` | Offline | OWASP MASVS `AndroidManifest.xml` auditor (`defusedxml`) | Tested |
+| 2 | `android_network_sec_config_auditor.py` | Offline | Audit Android `network_security_config.xml` (user CA, cleartext, pins) | Tested |
+| 3 | `android_apk_static_inspector.py` | Offline | Zero-extraction APK/AAB ZIP inspector with redacted asset secret scan | Tested |
+| 4 | `ios_info_plist_auditor.py` | Offline | Audit iOS `Info.plist` (XML/binary) for ATS, sharing, schemes, secrets | Tested |
+| 5 | `ios_entitlements_auditor.py` | Offline | Audit iOS `.entitlements` (debuggable, relaxed CS, keychain wildcards) | Tested |
+| 6 | `mobile_source_security_scanner.py` | Offline | Static MASVS scanner for Kotlin/Java and Swift/Obj-C source code | Tested |
+| 7 | `mobile_deeplink_inventory_auditor.py` | Offline | Cross-platform Android App Links / iOS Universal Links & schemes audit | Tested |
+| 8 | `android_gradle_security_linter.py` | Offline | Audit `build.gradle(.kts)` for minify/shrink, signingConfig, HTTP repos, debug flags | Planned |
+| 9 | `android_proguard_rules_auditor.py` | Offline | Review ProGuard/R8 rules for overly broad `-keep` and missing log stripping | Planned |
+| 10 | `android_assetlinks_json_validator.py` | Offline | Validate `/.well-known/assetlinks.json` statements, SHA-256 fingerprints, scopes | Planned |
+| 11 | `ios_aasa_json_validator.py` | Offline | Validate `apple-app-site-association` JSON paths, appIDs, and components | Planned |
+| 12 | `ios_podfile_spm_auditor.py` | Offline | Audit `Podfile.lock` / `Package.resolved` for unpinned/HTTP/git refs | Planned |
+| 13 | `mobile_api_endpoint_extractor.py` | Offline | Extract Retrofit/OkHttp/URLSession/GraphQL endpoints from mobile source | Planned |
+| 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Planned |
+| 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Planned |

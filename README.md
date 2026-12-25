@@ -76,9 +76,10 @@ python3 -m pytest -v
 
 ## Current Status
 
+- Focus shifted strictly to **Web App, API, Auth/Session, JS/Frontend, Source/SAST, and Mobile Application Security (Android & iOS)** — remaining cloud/IaC scripts are deferred (`Not Applicable`).
 - **Batch 1 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`76dab89`).
 - **Batch 2 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`434f46c`).
 - **Batch 3 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`32af879`).
 - **Batch 4 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`884c464`).
-- **Batch 5 (15 scripts):** Hardened recon/HTML/Nmap/HAR/OIDC/JS/Nginx/cmd-exec/remediation/symlink batch tested locally (`16 passed`, zero warnings, `compileall`, CLI `--help`); total **75 Tested / 130 Planned** (see [INVENTORY.md](INVENTORY.md)).
-- Remaining batches (130 scripts) are cataloged as `Planned` and will be delivered incrementally with tests.
+- **Batch 5 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`1ca7313`).
+- **Batch 6 (15 scripts — 7 Mobile + 8 Web/API):** Tested locally (`15 passed`, zero warnings, `compileall`, CLI `--help`); total **90 Tested / 119 Planned / 11 Not Applicable (cloud deferred)** (see [INVENTORY.md](INVENTORY.md)).
