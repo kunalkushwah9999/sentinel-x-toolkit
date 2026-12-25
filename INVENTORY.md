@@ -10,17 +10,17 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 |---|---|---:|---:|---:|---:|---:|
 | Passive Reconnaissance and Asset Analysis | `scripts/01_passive_recon/` | 20 | 20 | 0 | 0 | 0 |
 | HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 25 | 0 | 0 | 0 |
-| Network and TLS Security Analysis | `scripts/03_network_tls/` | 15 | 6 | 0 | 9 | 0 |
+| Network and TLS Security Analysis | `scripts/03_network_tls/` | 15 | 15 | 0 | 0 | 0 |
 | API Security and OpenAPI Analysis | `scripts/04_api_openapi/` | 25 | 25 | 0 | 0 | 0 |
 | Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 20 | 0 | 0 | 0 |
 | JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 15 | 0 | 0 | 0 |
 | Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 9 | 0 | 0 | 11 |
 | Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 20 | 0 | 0 | 0 |
 | Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 15 | 0 | 0 | 0 |
-| Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 4 | 0 | 11 | 0 |
+| Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 10 | 0 | 5 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 6 | 0 | 9 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| **Total** | | **220** | **180** | **0** | **29** | **11** |
+| **Total** | | **220** | **195** | **0** | **14** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -82,20 +82,20 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
 | 1 | `tls_cert_inspector.py` | Offline/Scoped | Inspect X.509 PEM/DER certs or scoped TLS peers for expiry, SAN, key size | Tested |
-| 2 | `tls_protocol_version_auditor.py` | Offline/Scoped | Check negotiated TLS versions against TLS 1.2/1.3 baselines | Planned |
+| 2 | `tls_protocol_version_auditor.py` | Offline/Scoped | Check negotiated TLS versions against TLS 1.2/1.3 baselines | Tested |
 | 3 | `cipher_suite_policy_checker.py` | Offline | Grade cipher suite lists (TLS config or scan exports) for weak ciphers | Tested |
 | 4 | `cert_chain_validator.py` | Offline | Verify local PEM certificate chain ordering and issuer/subject links | Tested |
-| 5 | `cert_expiry_calendar.py` | Offline | Generate renewal timelines from a directory of PEM certs or exports | Planned |
-| 6 | `openssl_config_auditor.py` | Offline | Review OpenSSL/TLS config snippets for deprecated protocols/curves | Planned |
+| 5 | `cert_expiry_calendar.py` | Offline | Generate renewal timelines from a directory of PEM certs or exports | Tested |
+| 6 | `openssl_config_auditor.py` | Offline | Review OpenSSL/TLS config snippets for deprecated protocols/curves | Tested |
 | 7 | `ssh_config_hardener.py` | Offline | Audit `sshd_config` against password auth, root login, and cipher baselines | Tested |
 | 8 | `ssh_key_metadata_auditor.py` | Offline | Check SSH public key files for weak types/lengths (RSA<2048, DSA) | Tested |
-| 9 | `port_inventory_diff.py` | Offline | Compare exported service/port inventories to flag newly exposed ports | Planned |
-| 10 | `firewall_rule_auditor.py` | Offline | Flag overly permissive `0.0.0.0/0` / `::/0` ingress rules in JSON/CSV exports | Planned |
+| 9 | `port_inventory_diff.py` | Offline | Compare exported service/port inventories to flag newly exposed ports | Tested |
+| 10 | `firewall_rule_auditor.py` | Offline | Flag overly permissive `0.0.0.0/0` / `::/0` ingress rules in JSON/CSV exports | Tested |
 | 11 | `nmap_xml_defensive_parser.py` | Offline | Safely parse Nmap XML (defused) into normalized exposed-service reports | Tested |
-| 12 | `tls_san_coverage_checker.py` | Offline | Verify exported asset hostnames are covered by certificate SAN inventories | Planned |
-| 13 | `mtls_config_auditor.py` | Offline | Check reverse-proxy mTLS snippets for client-cert verification gaps | Planned |
-| 14 | `alpn_h2_policy_checker.py` | Offline | Review ALPN/HTTP2 config exports and compatibility settings | Planned |
-| 15 | `pcap_metadata_summarizer.py` | Offline | Summarize TLS SNI/port metadata from exported packet summary JSON/CSV | Planned |
+| 12 | `tls_san_coverage_checker.py` | Offline | Verify exported asset hostnames are covered by certificate SAN inventories | Tested |
+| 13 | `mtls_config_auditor.py` | Offline | Check reverse-proxy mTLS snippets for client-cert verification gaps | Tested |
+| 14 | `alpn_h2_policy_checker.py` | Offline | Review ALPN/HTTP2 config exports and compatibility settings | Tested |
+| 15 | `pcap_metadata_summarizer.py` | Offline | Summarize TLS SNI/port metadata from exported packet summary JSON/CSV | Tested |
 
 ## 4. API Security and OpenAPI Analysis (25)
 
@@ -247,15 +247,15 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
 | 1 | `cwe_risk_prioritizer.py` | Offline | Enrich findings with curated CWE context and rank priority (optional KEV) | Tested |
-| 2 | `cwe_xml_catalog_parser.py` | Offline | Safely parse local MITRE CWE XML catalog dumps (defused) to JSON index | Planned |
-| 3 | `capec_mapping_helper.py` | Offline | Map CWE IDs to high-level CAPEC parent categories using local exports | Planned |
+| 2 | `cwe_xml_catalog_parser.py` | Offline | Safely parse local MITRE CWE XML catalog dumps (defused) to JSON index | Tested |
+| 3 | `capec_mapping_helper.py` | Offline | Map CWE IDs to high-level CAPEC parent categories using local exports | Tested |
 | 4 | `nvd_json_feed_filter.py` | Offline | Filter saved NIST NVD API v2 JSON responses by product/severity/date | Tested |
 | 5 | `kev_catalog_matcher.py` | Offline | Cross-reference asset CVE inventories against offline CISA KEV JSON | Tested |
-| 6 | `epss_csv_enricher.py` | Offline | Enrich CVE lists with EPSS scores from an offline EPSS CSV export | Planned |
-| 7 | `owasp_asvs_coverage_mapper.py` | Offline | Map SENTINEL-X findings to OWASP ASVS verification categories | Planned |
+| 6 | `epss_csv_enricher.py` | Offline | Enrich CVE lists with EPSS scores from an offline EPSS CSV export | Tested |
+| 7 | `owasp_asvs_coverage_mapper.py` | Offline | Map SENTINEL-X findings to OWASP ASVS verification categories | Tested |
 | 8 | `owasp_api_top10_mapper.py` | Offline | Roll up API findings by OWASP API Security Top 10 (2023) categories | Tested |
-| 9 | `risk_matrix_calculator.py` | Offline | Compute asset-adjusted likelihood × impact risk tiers with rationale | Planned |
-| 10 | `cvss_json_summary_stats.py` | Offline | Summarize severity distributions across exported CVE/NVD JSON datasets | Planned |
+| 9 | `risk_matrix_calculator.py` | Offline | Compute asset-adjusted likelihood × impact risk tiers with rationale | Tested |
+| 10 | `cvss_json_summary_stats.py` | Offline | Summarize severity distributions across exported CVE/NVD JSON datasets | Tested |
 | 11 | `security_debt_burndown.py` | Offline | Track open/closed finding counts across historical JSON snapshots | Planned |
 | 12 | `control_gap_matrix.py` | Offline | Build defensive control coverage matrix from findings vs ASVS/CIS themes | Planned |
 | 13 | `advisory_dedup_aggregator.py` | Offline | Merge overlapping NVD/OSV/vendor advisories by CVE/GHSA alias | Planned |
