@@ -79,5 +79,6 @@ python3 -m pytest -v
 - **Batch 1 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`76dab89`).
 - **Batch 2 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`434f46c`).
 - **Batch 3 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`32af879`).
-- **Batch 4 (15 scripts):** Hardened TLS/SSH/OpenAPI/SAML/Terraform/Compose/XXE/SBOM/SARIF/CSV batch tested locally (`16 passed`, zero warnings, `compileall`, CLI `--help`); total **60 Tested / 145 Planned** (see [INVENTORY.md](INVENTORY.md)).
-- Remaining batches (145 scripts) are cataloged as `Planned` and will be delivered incrementally with tests.
+- **Batch 4 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`884c464`).
+- **Batch 5 (15 scripts):** Hardened recon/HTML/Nmap/HAR/OIDC/JS/Nginx/cmd-exec/remediation/symlink batch tested locally (`16 passed`, zero warnings, `compileall`, CLI `--help`); total **75 Tested / 130 Planned** (see [INVENTORY.md](INVENTORY.md)).
+- Remaining batches (130 scripts) are cataloged as `Planned` and will be delivered incrementally with tests.
