@@ -9,18 +9,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Category | Directory | Target | Tested | Implemented | Planned | N/A |
 |---|---|---:|---:|---:|---:|---:|
 | Passive Reconnaissance and Asset Analysis | `scripts/01_passive_recon/` | 20 | 12 | 0 | 8 | 0 |
-| HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 21 | 0 | 4 | 0 |
+| HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 25 | 0 | 0 | 0 |
 | Network and TLS Security Analysis | `scripts/03_network_tls/` | 15 | 6 | 0 | 9 | 0 |
-| API Security and OpenAPI Analysis | `scripts/04_api_openapi/` | 25 | 20 | 0 | 5 | 0 |
-| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 13 | 0 | 7 | 0 |
-| JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 12 | 0 | 3 | 0 |
+| API Security and OpenAPI Analysis | `scripts/04_api_openapi/` | 25 | 25 | 0 | 0 | 0 |
+| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 16 | 0 | 4 | 0 |
+| JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 15 | 0 | 0 | 0 |
 | Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 9 | 0 | 0 | 11 |
 | Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 10 | 0 | 10 | 0 |
 | Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 8 | 0 | 7 | 0 |
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 4 | 0 | 11 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 5 | 0 | 10 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| **Total** | | **220** | **135** | **0** | **74** | **11** |
+| **Total** | | **220** | **150** | **0** | **59** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -69,12 +69,12 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 16 | `mixed_content_detector.py` | Offline | Detect `http://` subresource references in HTTPS HTML captures | Tested |
 | 17 | `iframe_sandbox_auditor.py` | Offline | Review `<iframe>` tags for missing or unsafe `sandbox` attributes | Tested |
 | 18 | `clickjacking_defense_checker.py` | Offline | Compare `X-Frame-Options` vs CSP `frame-ancestors` conflicts | Tested |
-| 19 | `http_header_injection_sanitizer_check.py` | Offline | Check exported header configs for CRLF/unsafe dynamic formatting patterns | Planned |
+| 19 | `http_header_injection_sanitizer_check.py` | Offline | Check exported header configs for CRLF/unsafe dynamic formatting patterns | Tested |
 | 20 | `open_redirect_config_auditor.py` | Offline | Analyze redirect allowlists and route configs for suffix/prefix pitfalls | Tested |
-| 21 | `vhost_header_diff_analyzer.py` | Offline | Compare response metadata across captured host-header fixtures | Planned |
+| 21 | `vhost_header_diff_analyzer.py` | Offline | Compare response metadata across captured host-header fixtures | Tested |
 | 22 | `well_known_config_auditor.py` | Offline | Audit captured `/.well-known/` files (change-password, security.txt, apple/android links) | Tested |
-| 23 | `nginx_header_baseline_checker.py` | Offline | Verify Nginx configs set recommended response headers consistently | Planned |
-| 24 | `apache_header_baseline_checker.py` | Offline | Verify Apache `.conf`/`.htaccess` header and directory-listing settings | Planned |
+| 23 | `nginx_header_baseline_checker.py` | Offline | Verify Nginx configs set recommended response headers consistently | Tested |
+| 24 | `apache_header_baseline_checker.py` | Offline | Verify Apache `.conf`/`.htaccess` header and directory-listing settings | Tested |
 | 25 | `header_drift_comparator.py` | Offline | Diff response header baselines between staging and production exports | Tested |
 
 ## 3. Network and TLS Security Analysis (15)
@@ -116,16 +116,16 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 13 | `graphql_sdl_security_linter.py` | Offline | Audit GraphQL `.graphql` SDL files for auth directives and sensitive fields | Tested |
 | 14 | `graphql_introspection_json_auditor.py` | Offline | Analyze exported introspection JSON for overly exposed mutations/fields | Tested |
 | 15 | `graphql_query_complexity_analyzer.py` | Offline | Measure nesting depth, aliases, and batch risk on sample GraphQL queries | Tested |
-| 16 | `grpc_proto_security_linter.py` | Offline | Inspect `.proto` definitions for sensitive fields, reflection hints, and validation | Planned |
+| 16 | `grpc_proto_security_linter.py` | Offline | Inspect `.proto` definitions for sensitive fields, reflection hints, and validation | Tested |
 | 17 | `postman_collection_auditor.py` | Offline | Audit Postman collections for hardcoded tokens, HTTP URLs, and auth hygiene | Tested |
 | 18 | `har_api_inventory_builder.py` | Offline | Extract REST endpoints, methods, status codes, and headers from HAR files | Tested |
 | 19 | `har_sensitive_data_detector.py` | Offline | Detect redacted PII/token exposure patterns in captured HAR responses | Tested |
-| 20 | `api_gateway_route_auditor.py` | Offline | Audit exported Kong/Envoy/API Gateway route JSON for missing auth/TLS | Planned |
-| 21 | `api_cors_preflight_matrix.py` | Offline | Build per-route CORS matrix from captured OPTIONS responses | Planned |
-| 22 | `api_error_schema_auditor.py` | Offline | Check error response schemas for stack-trace or internal-field leaks | Planned |
+| 20 | `api_gateway_route_auditor.py` | Offline | Audit exported Kong/Envoy/API Gateway route JSON for missing auth/TLS | Tested |
+| 21 | `api_cors_preflight_matrix.py` | Offline | Build per-route CORS matrix from captured OPTIONS responses | Tested |
+| 22 | `api_error_schema_auditor.py` | Offline | Check error response schemas for stack-trace or internal-field leaks | Tested |
 | 23 | `api_id_entropy_checker.py` | Offline | Classify sample object IDs as sequential integers vs UUIDv4/opaque tokens | Tested |
 | 24 | `api_ssrf_url_param_auditor.py` | Offline | Flag OpenAPI URL/callback/webhook parameters needing egress allowlists | Tested |
-| 25 | `api_deprecation_sunset_checker.py` | Offline | Check `Sunset`/`Deprecation` header coverage across OpenAPI/HAR data | Planned |
+| 25 | `api_deprecation_sunset_checker.py` | Offline | Check `Sunset`/`Deprecation` header coverage across OpenAPI/HAR data | Tested |
 
 ## 5. Authentication and Session Security Analysis (20)
 
@@ -141,14 +141,14 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 8 | `password_policy_auditor.py` | Offline | Evaluate password policy configs against NIST SP 800-63B / OWASP baselines | Tested |
 | 9 | `password_hash_config_checker.py` | Offline | Review Argon2/bcrypt/scrypt/PBKDF2 parameters in configs/code | Tested |
 | 10 | `session_config_auditor.py` | Offline | Audit framework session settings (Django/Flask/Express/Spring JSON/env) | Tested |
-| 11 | `mfa_policy_config_checker.py` | Offline | Check IAM/auth JSON exports for MFA enforcement gaps | Planned |
+| 11 | `mfa_policy_config_checker.py` | Offline | Check IAM/auth JSON exports for MFA enforcement gaps | Tested |
 | 12 | `csrf_middleware_config_auditor.py` | Offline | Audit framework configs for disabled CSRF checks or exempt routes | Tested |
 | 13 | `token_ttl_policy_checker.py` | Offline | Check access/refresh token TTL values across auth configuration exports | Tested |
-| 14 | `api_key_lifecycle_auditor.py` | Offline | Audit API key inventory CSV/JSON for stale, unscoped, or unrotated keys | Planned |
+| 14 | `api_key_lifecycle_auditor.py` | Offline | Audit API key inventory CSV/JSON for stale, unscoped, or unrotated keys | Tested |
 | 15 | `rbac_policy_matrix_auditor.py` | Offline | Analyze RBAC role-permission JSON for overly broad wildcard grants | Planned |
 | 16 | `abac_condition_linter.py` | Offline | Check ABAC/policy JSON conditions for fail-open defaults | Planned |
 | 17 | `auth_log_anomaly_summarizer.py` | Offline | Summarize failed-login/lockout telemetry from auth logs (defensive review) | Planned |
-| 18 | `passkey_webauthn_config_auditor.py` | Offline | Review WebAuthn RP config JSON for origin/RP ID/userVerification rules | Planned |
+| 18 | `passkey_webauthn_config_auditor.py` | Offline | Review WebAuthn RP config JSON for origin/RP ID/userVerification rules | Tested |
 | 19 | `basic_auth_usage_detector.py` | Offline | Detect Basic auth configurations in proxy/OpenAPI/code exports | Planned |
 | 20 | `logout_revocation_contract_checker.py` | Offline | Review OpenAPI/spec contracts for token revocation and logout endpoints | Tested |
 
@@ -166,11 +166,11 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 8 | `js_prototype_pollution_pattern_scan.py` | Offline | Flag unsafe recursive merge/assign patterns in JS source files | Tested |
 | 9 | `js_open_redirect_sink_scan.py` | Offline | Flag unvalidated `location.href`/`window.open` assignments from URL params | Tested |
 | 10 | `js_csp_inline_inventory.py` | Offline | Inventory inline `<script>` tags and event handlers to aid CSP rollout | Tested |
-| 11 | `js_dependency_license_checker.py` | Offline | Audit `package-lock.json` licenses and deprecated flags offline | Planned |
-| 12 | `js_npm_script_hook_auditor.py` | Offline | Review `package.json` `preinstall`/`postinstall` lifecycle scripts for risk | Planned |
+| 11 | `js_dependency_license_checker.py` | Offline | Audit `package-lock.json` licenses and deprecated flags offline | Tested |
+| 12 | `js_npm_script_hook_auditor.py` | Offline | Review `package.json` `preinstall`/`postinstall` lifecycle scripts for risk | Tested |
 | 13 | `js_websocket_origin_checker.py` | Offline | Extract WebSocket URLs and check TLS (`wss://`) usage in frontend code | Tested |
 | 14 | `js_graphql_query_extractor.py` | Offline | Extract embedded GraphQL operations from JS bundles for schema review | Tested |
-| 15 | `html_meta_security_auditor.py` | Offline | Audit HTML `<meta>` tags (CSP, referrer, refresh redirects, viewport) | Planned |
+| 15 | `html_meta_security_auditor.py` | Offline | Audit HTML `<meta>` tags (CSP, referrer, refresh redirects, viewport) | Tested |
 
 ## 7. Cloud and Infrastructure Configuration Auditing (20 — paused per user focus on Web/App/Mobile)
 
