@@ -50,3 +50,8 @@ All scripts in SENTINEL-X are original Python implementations informed by the fo
 | `pytest` | Dev / CI | Unit test execution (MIT license). |
 
 No Hugging Face models are included in Batch 1 because deterministic rule-based and parser-based analysis delivers higher precision, zero extra dependencies, and fully offline operation.
+
+## Additional Web/API Elite References (Batch 15)
+
+- PortSwigger Web Security Academy — Web Cache Deception: https://portswigger.net/web-security/web-cache-deception
+- OWASP Web Security Testing Guide — Business Logic Testing (`WSTG-BUSL-01` through `WSTG-BUSL-09`): https://owasp.org/www-project-web-security-testing-guide/

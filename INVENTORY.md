@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Active Target: 209 Web/App/Mobile Scripts; 11 Cloud Deferred)
+# SENTINEL-X Script Inventory (Active: 224 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -20,7 +20,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| **Total** | | **220** | **209** | **0** | **0** | **11** |
+| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 15 | 15 | 0 | 0 | 0 |
+| **Total** | | **235** | **224** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -301,3 +302,23 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 13 | `mobile_api_endpoint_extractor.py` | Offline | Extract Retrofit/OkHttp/URLSession/GraphQL endpoints from mobile source | Tested |
 | 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
 | 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
+
+## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (15 — Defensive/Offline/Static)
+
+| # | Script | Mode | Purpose | Status |
+|---|---|---|---|---|
+| 1 | `burp_xml_item_parser.py` | Offline | Safe `defusedxml` Burp XML history parser with strict secret/body redaction | Tested |
+| 2 | `burp_authz_diff_analyzer.py` | Offline | A-vs-B-vs-unauth authorized test response diff analyzer for BOLA/BFLA (redacted) | Tested |
+| 3 | `burp_request_param_profiler.py` | Offline | Deep query/JSON/form/XML parameter profiler (Burp XML or raw HTTP, redacted) | Tested |
+| 4 | `business_logic_openapi_auditor.py` | Offline | OpenAPI WSTG-BUSL auditor (client prices/roles, negative qty, idempotency, state) | Tested |
+| 5 | `har_business_logic_reviewer.py` | Offline | HAR checkout/wallet/coupon flow reviewer (redacted client-trusted fields & dupes) | Tested |
+| 6 | `workflow_state_machine_auditor.py` | Offline | FSM JSON/YAML auditor for critical-step bypasses & terminal resurrection (CWE-841) | Tested |
+| 7 | `multitenant_isolation_ast_auditor.py` | Offline | Python AST auditor for Django/SQLAlchemy queries lacking tenant/owner filters | Tested |
+| 8 | `bfla_route_privilege_matrix_auditor.py` | Offline | Python AST route decorator auditor for missing BFLA auth/role guards | Tested |
+| 9 | `ssti_template_sink_auditor.py` | Offline | Static SSTI template sink auditor (Jinja2/Mako/EJS/Pug/Twig/ERB; zero payloads) | Tested |
+| 10 | `nosql_query_sink_auditor.py` | Offline | Static MongoDB/Mongoose NoSQL injection pattern auditor (`$where`, raw `req.body`) | Tested |
+| 11 | `ldap_xpath_sink_auditor.py` | Offline | Static LDAP filter & XPath dynamic query sink auditor (zero payloads) | Tested |
+| 12 | `ssrf_fetch_sink_auditor.py` | Offline | Static outbound HTTP fetch sink auditor for missing allowlist/redirect guards | Tested |
+| 13 | `lfi_template_include_auditor.py` | Offline | Static PHP/Node/Python/Ruby dynamic include/sendFile/import sink auditor | Tested |
+| 14 | `cache_deception_config_auditor.py` | Offline | Proxy config & HAR auditor for Web Cache Deception & unkeyed poisoning headers | Tested |
+| 15 | `http_smuggling_proxy_config_auditor.py` | Offline | Nginx/HAProxy/Apache/Envoy HTTP framing & desync-hardening auditor (CWE-444) | Tested |
