@@ -12,15 +12,15 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 25 | 0 | 0 | 0 |
 | Network and TLS Security Analysis | `scripts/03_network_tls/` | 15 | 6 | 0 | 9 | 0 |
 | API Security and OpenAPI Analysis | `scripts/04_api_openapi/` | 25 | 25 | 0 | 0 | 0 |
-| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 16 | 0 | 4 | 0 |
+| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 20 | 0 | 0 | 0 |
 | JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 15 | 0 | 0 | 0 |
 | Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 9 | 0 | 0 | 11 |
-| Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 10 | 0 | 10 | 0 |
-| Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 8 | 0 | 7 | 0 |
+| Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 20 | 0 | 0 | 0 |
+| Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 9 | 0 | 6 | 0 |
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 4 | 0 | 11 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 5 | 0 | 10 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| **Total** | | **220** | **150** | **0** | **59** | **11** |
+| **Total** | | **220** | **165** | **0** | **44** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -145,11 +145,11 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 12 | `csrf_middleware_config_auditor.py` | Offline | Audit framework configs for disabled CSRF checks or exempt routes | Tested |
 | 13 | `token_ttl_policy_checker.py` | Offline | Check access/refresh token TTL values across auth configuration exports | Tested |
 | 14 | `api_key_lifecycle_auditor.py` | Offline | Audit API key inventory CSV/JSON for stale, unscoped, or unrotated keys | Tested |
-| 15 | `rbac_policy_matrix_auditor.py` | Offline | Analyze RBAC role-permission JSON for overly broad wildcard grants | Planned |
-| 16 | `abac_condition_linter.py` | Offline | Check ABAC/policy JSON conditions for fail-open defaults | Planned |
-| 17 | `auth_log_anomaly_summarizer.py` | Offline | Summarize failed-login/lockout telemetry from auth logs (defensive review) | Planned |
+| 15 | `rbac_policy_matrix_auditor.py` | Offline | Analyze RBAC role-permission JSON for overly broad wildcard grants | Tested |
+| 16 | `abac_condition_linter.py` | Offline | Check ABAC/policy JSON conditions for fail-open defaults | Tested |
+| 17 | `auth_log_anomaly_summarizer.py` | Offline | Summarize failed-login/lockout telemetry from auth logs (defensive review) | Tested |
 | 18 | `passkey_webauthn_config_auditor.py` | Offline | Review WebAuthn RP config JSON for origin/RP ID/userVerification rules | Tested |
-| 19 | `basic_auth_usage_detector.py` | Offline | Detect Basic auth configurations in proxy/OpenAPI/code exports | Planned |
+| 19 | `basic_auth_usage_detector.py` | Offline | Detect Basic auth configurations in proxy/OpenAPI/code exports | Tested |
 | 20 | `logout_revocation_contract_checker.py` | Offline | Review OpenAPI/spec contracts for token revocation and logout endpoints | Tested |
 
 ## 6. JavaScript and Frontend Security Analysis (15)
@@ -209,18 +209,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 6 | `path_traversal_sink_auditor.py` | Offline | Flag unvalidated path joins/opens in web handlers (static AST review) | Tested |
 | 7 | `unsafe_deserialization_scanner.py` | Offline | Detect `yaml.load`, `pickle.loads`, `marshal.loads` without safe loaders | Tested |
 | 8 | `xml_parser_xxe_config_checker.py` | Offline | Flag stdlib XML parser calls where `defusedxml` is recommended | Tested |
-| 9 | `weak_crypto_usage_scanner.py` | Offline | Detect MD5/SHA1/DES/RC4/ECB usage in source code with context notes | Planned |
-| 10 | `hardcoded_url_ip_scanner.py` | Offline | Find hardcoded plaintext URLs, internal IPs, and debug endpoints in code | Planned |
-| 11 | `debug_mode_config_scanner.py` | Offline | Detect `DEBUG=True`, permissive hosts, and dev flags in repo configs | Planned |
-| 12 | `gitignore_secret_hygiene_checker.py` | Offline | Verify `.gitignore` excludes `.env`, key files, and credential stores | Planned |
+| 9 | `weak_crypto_usage_scanner.py` | Offline | Detect MD5/SHA1/DES/RC4/ECB usage in source code with context notes | Tested |
+| 10 | `hardcoded_url_ip_scanner.py` | Offline | Find hardcoded plaintext URLs, internal IPs, and debug endpoints in code | Tested |
+| 11 | `debug_mode_config_scanner.py` | Offline | Detect `DEBUG=True`, permissive hosts, and dev flags in repo configs | Tested |
+| 12 | `gitignore_secret_hygiene_checker.py` | Offline | Verify `.gitignore` excludes `.env`, key files, and credential stores | Tested |
 | 13 | `sbom_cyclonedx_generator.py` | Offline | Generate minimal CycloneDX JSON SBOM from Python/npm manifests | Tested |
-| 14 | `sbom_spdx_validator.py` | Offline | Validate SPDX JSON SBOM required fields and package metadata | Planned |
-| 15 | `osv_batch_response_triager.py` | Offline | Triage saved OSV `/v1/querybatch` JSON results into prioritized findings | Planned |
-| 16 | `lockfile_diff_auditor.py` | Offline | Diff dependency lockfiles to review newly added packages and upgrades | Planned |
-| 17 | `typosquat_similarity_checker.py` | Offline | Flag manifest package names closely resembling popular packages (offline list) | Planned |
-| 18 | `license_compliance_scanner.py` | Offline | Classify exported dependency license inventories against allow/deny policy | Planned |
+| 14 | `sbom_spdx_validator.py` | Offline | Validate SPDX JSON SBOM required fields and package metadata | Tested |
+| 15 | `osv_batch_response_triager.py` | Offline | Triage saved OSV `/v1/querybatch` JSON results into prioritized findings | Tested |
+| 16 | `lockfile_diff_auditor.py` | Offline | Diff dependency lockfiles to review newly added packages and upgrades | Tested |
+| 17 | `typosquat_similarity_checker.py` | Offline | Flag manifest package names closely resembling popular packages (offline list) | Tested |
+| 18 | `license_compliance_scanner.py` | Offline | Classify exported dependency license inventories against allow/deny policy | Tested |
 | 19 | `tls_verify_disabled_scanner.py` | Offline | Detect `verify=False`, `CERT_NONE`, and `rejectUnauthorized: false` in code | Tested |
-| 20 | `log_injection_pattern_checker.py` | Offline | Flag raw request/user inputs formatted into security logs without sanitization | Planned |
+| 20 | `log_injection_pattern_checker.py` | Offline | Flag raw request/user inputs formatted into security logs without sanitization | Tested |
 
 ## 9. Vulnerability Validation and Evidence Collection (15)
 
@@ -233,7 +233,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 5 | `sarif_exporter.py` | Offline | Convert SENTINEL-X JSON reports to OASIS SARIF v2.1.0 | Tested |
 | 6 | `sarif_validator.py` | Offline | Validate SARIF v2.1.0 structural fields and rule references offline | Tested |
 | 7 | `remediation_diff_verifier.py` | Offline | Compare pre-fix vs post-fix scan reports to track resolved/regressed findings | Tested |
-| 8 | `false_positive_suppression_manager.py` | Offline | Apply versioned, expiring suppression rules with mandatory rationale | Planned |
+| 8 | `false_positive_suppression_manager.py` | Offline | Apply versioned, expiring suppression rules with mandatory rationale | Tested |
 | 9 | `finding_confidence_scorer.py` | Offline | Recompute evidence-backed confidence ratings without inflating unverified items | Planned |
 | 10 | `reproduction_note_validator.py` | Offline | Lint finding JSON entries for complete scope, steps, impact, and remediation fields | Planned |
 | 11 | `http_capture_normalizer.py` | Offline | Normalize raw HTTP req/res captures into redacted JSON evidence objects | Planned |
