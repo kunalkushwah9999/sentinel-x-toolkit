@@ -1,0 +1,5 @@
+# Core SENTINEL-X scripts run on the Python 3.11+ standard library with zero mandatory runtime dependencies.
+# Optional enhancements:
+#   PyYAML>=6.0          # YAML OpenAPI specifications
+#   cryptography>=42.0   # Rich X.509 certificate metadata extraction
+#   pytest>=8.0          # Running the unit test suite

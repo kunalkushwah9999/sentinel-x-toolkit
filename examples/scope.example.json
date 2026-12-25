@@ -1,0 +1,59 @@
+{
+  "approved_domains": [
+    "app.example.test",
+    "*.staging.example.test"
+  ],
+  "approved_ips": [
+    "127.0.0.1"
+  ],
+  "approved_cidrs": [
+    "192.0.2.0/24"
+  ],
+  "approved_ports": [
+    80,
+    443,
+    8080,
+    8443
+  ],
+  "approved_protocols": [
+    "http",
+    "https",
+    "tls"
+  ],
+  "permitted_categories": [
+    "passive",
+    "http_headers",
+    "tls_inspect",
+    "cookie_audit"
+  ],
+  "excluded_domains": [
+    "payments.staging.example.test",
+    "thirdparty.example.net"
+  ],
+  "excluded_ips": [],
+  "excluded_paths": [
+    "/admin/delete",
+    "/billing/charge",
+    "/logout"
+  ],
+  "rate_limit": {
+    "requests_per_second": 2.0,
+    "burst": 2
+  },
+  "timeouts": {
+    "connect_seconds": 5.0,
+    "request_seconds": 10.0
+  },
+  "testing_window": {
+    "start_utc": "2026-01-01T00:00:00Z",
+    "end_utc": "2027-12-31T23:59:59Z"
+  },
+  "approved_test_accounts": [
+    {
+      "label": "qa-standard-user",
+      "username": "qa_user@example.test",
+      "credential_env": "SENTINELX_QA_TOKEN"
+    }
+  ],
+  "notes": "Example scope template only. Listing a target here does NOT establish authorization; obtain written authorization and pass --confirm-authorized for active checks."
+}

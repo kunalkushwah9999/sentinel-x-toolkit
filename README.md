@@ -1,2 +1,80 @@
-# sentinel-x-toolkit
-SENTINEL-X: Defensive Python security toolkit for authorized assessments, auditing, and analysis
+# SENTINEL-X Toolkit
+
+SENTINEL-X is a defensive, stdlib-first Python security toolkit designed for authorized security assessments, configuration auditing, API/source review, vulnerability intelligence triage, and local security labs.
+
+## Authorization & Safety Boundaries
+
+- **Passive/offline by default.** Active network checks require **both** a central scope policy (`--scope`) matching the exact target **and** explicit operator confirmation (`--confirm-authorized`).
+- Listing a domain or IP in a config file does **not** establish authorization.
+- Redirects to external hosts are disabled by default so checks never expand beyond approved scope.
+- Only low-impact, read-only methods (`GET`, `HEAD`, `OPTIONS`) are allowed by `sentinelx_core.http_safe.safe_fetch`.
+- Secrets, raw cookies, and JWT payload values are redacted in tool output.
+- No destructive actions, DoS testing, credential stuffing, password spraying, or exploit payload generation are included.
+
+## Repository Layout
+
+- `sentinelx_core/` — Shared stdlib-only core library (`scope.py`, `cli.py`, `http_safe.py`).
+- `scripts/` — Independent, standalone Python security scripts organized into 11 categories (target: 205 distinct scripts; see [INVENTORY.md](INVENTORY.md)).
+- `tests/` — Unit tests for `sentinelx_core` and every implemented script.
+- `examples/scope.example.json` — Example central scope policy template.
+- `RESEARCH.md` — Authoritative standards and API documentation referenced during development.
+- `INVENTORY.md` — Full 205-script catalog with live implementation and verification status.
+
+## Installation
+
+Core scripts require **Python 3.11+** with zero mandatory runtime dependencies.
+
+Optional packages for extra formats and running tests:
+
+```bash
+python3 -m pip install pytest PyYAML cryptography
+```
+
+## Quick Usage Examples
+
+```bash
+# Validate a central scope policy and check a candidate URL
+python3 scripts/11_utilities/scope_policy_validator.py \
+  --scope examples/scope.example.json \
+  --check-url https://app.example.test/api/v1/health \
+  --check-category http_headers --format json
+
+# Audit HTTP response headers offline
+python3 scripts/02_http_web/security_headers_auditor.py --input headers.json --format json
+
+# Analyze a Content-Security-Policy header
+python3 scripts/02_http_web/csp_policy_analyzer.py \
+  --policy "default-src 'self'; script-src 'self' 'unsafe-inline'" --format json
+
+# Audit an OpenAPI 3.x / Swagger 2.0 specification
+python3 scripts/04_api_openapi/openapi_security_auditor.py --spec openapi.json --format json
+
+# Scan source code for hardcoded secret patterns (redacted output)
+python3 scripts/08_source_deps_secrets/secret_pattern_scanner.py --input ./src --format json
+
+# Deduplicate findings across JSON/SARIF reports, then enrich with CWE & risk priority
+python3 scripts/09_validation_evidence/finding_deduplicator.py --input r1.json r2.sarif --format json --output deduped.json
+python3 scripts/10_intel_cwe_risk/cwe_risk_prioritizer.py --input deduped.json --exposure internet --format json
+```
+
+## Exit Codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Completed cleanly (or findings reported without `--fail-on-findings`). |
+| `1` | Non-info findings reported (when `--fail-on-findings` is passed). |
+| `2` | Invalid CLI input, malformed file, or invalid scope policy. |
+| `3` | Scope violation or missing `--confirm-authorized` for active checks. |
+| `4` | Runtime, I/O, or network error. |
+
+## Running Tests
+
+```bash
+python3 -m compileall -q sentinelx_core scripts tests
+python3 -m pytest -v
+```
+
+## Current Status
+
+- **Batch 1 (15 scripts):** Implemented and verified offline/loopback with `pytest` (see [INVENTORY.md](INVENTORY.md)).
+- Remaining batches (190 scripts) are cataloged as `Planned` and will be delivered incrementally with tests.

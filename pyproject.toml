@@ -1,0 +1,18 @@
+[project]
+name = "sentinel-x-toolkit"
+version = "0.1.0"
+description = "Defensive Python security toolkit for authorized assessments, auditing, and analysis."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+crypto = ["cryptography>=42.0"]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
