@@ -17,10 +17,10 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 9 | 0 | 0 | 11 |
 | Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 20 | 0 | 0 | 0 |
 | Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 15 | 0 | 0 | 0 |
-| Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 10 | 0 | 5 | 0 |
-| Original Python Security Utilities | `scripts/11_utilities/` | 15 | 6 | 0 | 9 | 0 |
+| Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
+| Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| **Total** | | **220** | **195** | **0** | **14** | **11** |
+| **Total** | | **220** | **209** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -256,11 +256,11 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 8 | `owasp_api_top10_mapper.py` | Offline | Roll up API findings by OWASP API Security Top 10 (2023) categories | Tested |
 | 9 | `risk_matrix_calculator.py` | Offline | Compute asset-adjusted likelihood × impact risk tiers with rationale | Tested |
 | 10 | `cvss_json_summary_stats.py` | Offline | Summarize severity distributions across exported CVE/NVD JSON datasets | Tested |
-| 11 | `security_debt_burndown.py` | Offline | Track open/closed finding counts across historical JSON snapshots | Planned |
-| 12 | `control_gap_matrix.py` | Offline | Build defensive control coverage matrix from findings vs ASVS/CIS themes | Planned |
-| 13 | `advisory_dedup_aggregator.py` | Offline | Merge overlapping NVD/OSV/vendor advisories by CVE/GHSA alias | Planned |
-| 14 | `remediation_grouping_planner.py` | Offline | Cluster findings by root-cause fix (e.g., proxy header, dependency bump) | Planned |
-| 15 | `executive_metrics_generator.py` | Offline | Compute concise KPI summary JSON (MTTR, verified %, top CWE families) | Planned |
+| 11 | `security_debt_burndown.py` | Offline | Track open/closed finding counts across historical JSON snapshots | Tested |
+| 12 | `control_gap_matrix.py` | Offline | Build defensive control coverage matrix from findings vs ASVS/CIS themes | Tested |
+| 13 | `advisory_dedup_aggregator.py` | Offline | Merge overlapping NVD/OSV/vendor advisories by CVE/GHSA alias | Tested |
+| 14 | `remediation_grouping_planner.py` | Offline | Cluster findings by root-cause fix (e.g., proxy header, dependency bump) | Tested |
+| 15 | `executive_metrics_generator.py` | Offline | Compute concise KPI summary JSON (MTTR, verified %, top CWE families) | Tested |
 
 ## 11. Original Python Security Utilities (15)
 
@@ -269,18 +269,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 1 | `scope_policy_validator.py` | Offline | Validate `scope.json` policies and test candidate URLs/hosts/categories | Tested |
 | 2 | `url_canonicalizer.py` | Offline | Safely canonicalize URLs, decode safe segments, and strip tracking params | Tested |
 | 3 | `ip_cidr_toolkit.py` | Offline | Aggregate, subtract, intersect, and classify IP/CIDR lists offline | Tested |
-| 4 | `hash_checksum_verifier.py` | Offline | Compute/verify SHA-256/SHA-512 checksum manifests for downloaded artifacts | Planned |
-| 5 | `entropy_analyzer.py` | Offline | Compute Shannon entropy and charset stats on strings/files for triage | Planned |
-| 6 | `base64_safe_inspector.py` | Offline | Safely decode and classify Base64/Base64url blobs with size limits | Planned |
-| 7 | `json_schema_validator_cli.py` | Offline | Validate JSON config/report files against local JSON Schemas | Planned |
-| 8 | `yaml_lint_safe.py` | Offline | Parse YAML with `safe_load` only, catching duplicate keys and anchors | Planned |
-| 9 | `log_timestamp_normalizer.py` | Offline | Normalize mixed-timezone security logs to sorted UTC ISO-8601 JSONL | Planned |
+| 4 | `hash_checksum_verifier.py` | Offline | Compute/verify SHA-256/SHA-512 checksum manifests for downloaded artifacts | Tested |
+| 5 | `entropy_analyzer.py` | Offline | Compute Shannon entropy and charset stats on strings/files for triage | Tested |
+| 6 | `base64_safe_inspector.py` | Offline | Safely decode and classify Base64/Base64url blobs with size limits | Tested |
+| 7 | `json_schema_validator_cli.py` | Offline | Validate JSON config/report files against local JSON Schemas | Tested |
+| 8 | `yaml_lint_safe.py` | Offline | Parse YAML with `safe_load` only, catching duplicate keys and anchors | Tested |
+| 9 | `log_timestamp_normalizer.py` | Offline | Normalize mixed-timezone security logs to sorted UTC ISO-8601 JSONL | Tested |
 | 10 | `csv_formula_injection_checker.py` | Offline | Audit exported CSV reports for leading `=`, `+`, `-`, `@` spreadsheet formulas | Tested |
-| 11 | `file_magic_mismatch_checker.py` | Offline | Compare file extensions against basic magic-byte signatures | Planned |
+| 11 | `file_magic_mismatch_checker.py` | Offline | Compare file extensions against basic magic-byte signatures | Tested |
 | 12 | `symlink_escape_auditor.py` | Offline | Scan local directories for symlinks resolving outside a root boundary | Tested |
 | 13 | `archive_zip_slip_inspector.py` | Offline | Inspect `.zip`/`.tar` member paths for traversal or bombs without extracting | Tested |
-| 14 | `regex_redos_heuristic_linter.py` | Offline | Flag potentially catastrophic backtracking patterns in regex lists | Planned |
-| 15 | `report_bundle_packager.py` | Offline | Bundle reports, inventory snapshots, and manifests cleanly with checksums | Planned |
+| 14 | `regex_redos_heuristic_linter.py` | Offline | Flag potentially catastrophic backtracking patterns in regex lists | Tested |
+| 15 | `report_bundle_packager.py` | Offline | Bundle reports, inventory snapshots, and manifests cleanly with checksums | Tested |
 
 ## 12. Mobile Application Security Analysis — Android & iOS (15)
 
