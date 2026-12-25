@@ -9,18 +9,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Category | Directory | Target | Tested | Implemented | Planned | N/A |
 |---|---|---:|---:|---:|---:|---:|
 | Passive Reconnaissance and Asset Analysis | `scripts/01_passive_recon/` | 20 | 8 | 0 | 12 | 0 |
-| HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 13 | 0 | 12 | 0 |
+| HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 16 | 0 | 9 | 0 |
 | Network and TLS Security Analysis | `scripts/03_network_tls/` | 15 | 6 | 0 | 9 | 0 |
 | API Security and OpenAPI Analysis | `scripts/04_api_openapi/` | 25 | 11 | 0 | 14 | 0 |
-| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 7 | 0 | 13 | 0 |
-| JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 4 | 0 | 11 | 0 |
+| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 9 | 0 | 11 | 0 |
+| JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 6 | 0 | 9 | 0 |
 | Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 9 | 0 | 0 | 11 |
 | Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 8 | 0 | 12 | 0 |
 | Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 8 | 0 | 7 | 0 |
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 4 | 0 | 11 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 5 | 0 | 10 | 0 |
-| Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 7 | 0 | 8 | 0 |
-| **Total** | | **220** | **90** | **0** | **119** | **11** |
+| Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
+| **Total** | | **220** | **105** | **0** | **104** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -60,14 +60,14 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 7 | `permissions_policy_auditor.py` | Offline | Audit Permissions-Policy feature allowlists for over-broad grants | Tested |
 | 8 | `coop_coep_corp_auditor.py` | Offline | Check cross-origin isolation header combinations | Tested |
 | 9 | `redirect_chain_auditor.py` | Offline/Scoped | Audit redirect hops for HTTP downgrades and cross-domain hops | Planned |
-| 10 | `http_methods_policy_checker.py` | Offline | Review `Allow` / `Access-Control-Allow-Methods` exposures | Planned |
+| 10 | `http_methods_policy_checker.py` | Offline | Review `Allow` / `Access-Control-Allow-Methods` exposures | Tested |
 | 11 | `error_page_leak_detector.py` | Offline | Scan captured HTTP error bodies for stack traces and framework paths | Tested |
 | 12 | `verbose_banner_auditor.py` | Offline | Inventory version-leaking HTTP headers across multi-endpoint captures | Planned |
-| 13 | `content_type_consistency_checker.py` | Offline | Flag JSON/HTML responses missing charset or mismatched MIME headers | Planned |
+| 13 | `content_type_consistency_checker.py` | Offline | Flag JSON/HTML responses missing charset or mismatched MIME headers | Tested |
 | 14 | `sri_integrity_auditor.py` | Offline | Check HTML pages for external `<script>`/`<link>` tags missing SRI hashes | Tested |
 | 15 | `html_form_security_auditor.py` | Offline | Audit HTML forms for HTTPS action, autocomplete, and CSRF token hints | Tested |
 | 16 | `mixed_content_detector.py` | Offline | Detect `http://` subresource references in HTTPS HTML captures | Tested |
-| 17 | `iframe_sandbox_auditor.py` | Offline | Review `<iframe>` tags for missing or unsafe `sandbox` attributes | Planned |
+| 17 | `iframe_sandbox_auditor.py` | Offline | Review `<iframe>` tags for missing or unsafe `sandbox` attributes | Tested |
 | 18 | `clickjacking_defense_checker.py` | Offline | Compare `X-Frame-Options` vs CSP `frame-ancestors` conflicts | Tested |
 | 19 | `http_header_injection_sanitizer_check.py` | Offline | Check exported header configs for CRLF/unsafe dynamic formatting patterns | Planned |
 | 20 | `open_redirect_config_auditor.py` | Offline | Analyze redirect allowlists and route configs for suffix/prefix pitfalls | Planned |
@@ -138,9 +138,9 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 5 | `oauth_flow_config_auditor.py` | Offline | Flag implicit/ROPC grant types, wildcard redirect URIs, and missing PKCE | Tested |
 | 6 | `oauth_redirect_uri_validator.py` | Offline | Inspect redirect URI allowlists for wildcards, HTTP, or open schemes | Tested |
 | 7 | `saml_metadata_auditor.py` | Offline | Safely parse SAML metadata XML (defused) for expiry, SHA-1, HTTP ACS | Tested |
-| 8 | `password_policy_auditor.py` | Offline | Evaluate password policy configs against NIST SP 800-63B / OWASP baselines | Planned |
+| 8 | `password_policy_auditor.py` | Offline | Evaluate password policy configs against NIST SP 800-63B / OWASP baselines | Tested |
 | 9 | `password_hash_config_checker.py` | Offline | Review Argon2/bcrypt/scrypt/PBKDF2 parameters in configs/code | Planned |
-| 10 | `session_config_auditor.py` | Offline | Audit framework session settings (Django/Flask/Express/Spring JSON/env) | Planned |
+| 10 | `session_config_auditor.py` | Offline | Audit framework session settings (Django/Flask/Express/Spring JSON/env) | Tested |
 | 11 | `mfa_policy_config_checker.py` | Offline | Check IAM/auth JSON exports for MFA enforcement gaps | Planned |
 | 12 | `csrf_middleware_config_auditor.py` | Offline | Audit framework configs for disabled CSRF checks or exempt routes | Planned |
 | 13 | `token_ttl_policy_checker.py` | Offline | Check access/refresh token TTL values across auth configuration exports | Planned |
@@ -159,10 +159,10 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 1 | `js_endpoint_extractor.py` | Offline | Extract and classify API, GraphQL, WebSocket, and auth endpoints from JS/HTML | Tested |
 | 2 | `js_dangerous_sink_scanner.py` | Offline | Statically detect DOM sinks (`innerHTML`, `eval`, `document.write`) with context | Tested |
 | 3 | `js_postmessage_auditor.py` | Offline | Flag `postMessage` listeners missing origin checks and wildcard senders | Tested |
-| 4 | `js_sourcemap_exposure_checker.py` | Offline | Inspect `.map` files and `sourceMappingURL` directives in build output | Planned |
+| 4 | `js_sourcemap_exposure_checker.py` | Offline | Inspect `.map` files and `sourceMappingURL` directives in build output | Tested |
 | 5 | `js_storage_usage_auditor.py` | Offline | Flag sensitive key names stored in `localStorage`/`sessionStorage` | Tested |
 | 6 | `js_third_party_inventory.py` | Offline | Inventory third-party scripts and CDN dependencies from HTML/JS builds | Planned |
-| 7 | `js_secret_config_checker.py` | Offline | Detect client-side env vars (`VITE_`/`REACT_APP_`/`NEXT_PUBLIC_`) carrying secret names | Planned |
+| 7 | `js_secret_config_checker.py` | Offline | Detect client-side env vars (`VITE_`/`REACT_APP_`/`NEXT_PUBLIC_`) carrying secret names | Tested |
 | 8 | `js_prototype_pollution_pattern_scan.py` | Offline | Flag unsafe recursive merge/assign patterns in JS source files | Planned |
 | 9 | `js_open_redirect_sink_scan.py` | Offline | Flag unvalidated `location.href`/`window.open` assignments from URL params | Planned |
 | 10 | `js_csp_inline_inventory.py` | Offline | Inventory inline `<script>` tags and event handlers to aid CSP rollout | Planned |
@@ -293,11 +293,11 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 5 | `ios_entitlements_auditor.py` | Offline | Audit iOS `.entitlements` (debuggable, relaxed CS, keychain wildcards) | Tested |
 | 6 | `mobile_source_security_scanner.py` | Offline | Static MASVS scanner for Kotlin/Java and Swift/Obj-C source code | Tested |
 | 7 | `mobile_deeplink_inventory_auditor.py` | Offline | Cross-platform Android App Links / iOS Universal Links & schemes audit | Tested |
-| 8 | `android_gradle_security_linter.py` | Offline | Audit `build.gradle(.kts)` for minify/shrink, signingConfig, HTTP repos, debug flags | Planned |
-| 9 | `android_proguard_rules_auditor.py` | Offline | Review ProGuard/R8 rules for overly broad `-keep` and missing log stripping | Planned |
-| 10 | `android_assetlinks_json_validator.py` | Offline | Validate `/.well-known/assetlinks.json` statements, SHA-256 fingerprints, scopes | Planned |
-| 11 | `ios_aasa_json_validator.py` | Offline | Validate `apple-app-site-association` JSON paths, appIDs, and components | Planned |
-| 12 | `ios_podfile_spm_auditor.py` | Offline | Audit `Podfile.lock` / `Package.resolved` for unpinned/HTTP/git refs | Planned |
-| 13 | `mobile_api_endpoint_extractor.py` | Offline | Extract Retrofit/OkHttp/URLSession/GraphQL endpoints from mobile source | Planned |
-| 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Planned |
-| 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Planned |
+| 8 | `android_gradle_security_linter.py` | Offline | Audit `build.gradle(.kts)` for minify/shrink, signingConfig, HTTP repos, debug flags | Tested |
+| 9 | `android_proguard_rules_auditor.py` | Offline | Review ProGuard/R8 rules for overly broad `-keep` and missing log stripping | Tested |
+| 10 | `android_assetlinks_json_validator.py` | Offline | Validate `/.well-known/assetlinks.json` statements, SHA-256 fingerprints, scopes | Tested |
+| 11 | `ios_aasa_json_validator.py` | Offline | Validate `apple-app-site-association` JSON paths, appIDs, and components | Tested |
+| 12 | `ios_podfile_spm_auditor.py` | Offline | Audit `Podfile.lock` / `Package.resolved` for unpinned/HTTP/git refs | Tested |
+| 13 | `mobile_api_endpoint_extractor.py` | Offline | Extract Retrofit/OkHttp/URLSession/GraphQL endpoints from mobile source | Tested |
+| 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
+| 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
