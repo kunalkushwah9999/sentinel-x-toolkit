@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Active: 284 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
+# SENTINEL-X Script Inventory (Active: 300 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -20,8 +20,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 75 | 75 | 0 | 0 | 0 |
-| **Total** | | **295** | **284** | **0** | **0** | **11** |
+| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 91 | 91 | 0 | 0 | 0 |
+| **Total** | | **311** | **300** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -303,7 +303,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
 | 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
 
-## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (75 — Defensive/Offline/Static)
+## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (91 — Defensive/Offline/Static)
 
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
@@ -382,3 +382,19 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 73 | `password_change_session_revocation_auditor.py` | Offline | Password-change & MFA-disable step-up auth and session-revocation auditor | Tested |
 | 74 | `http_trace_method_and_verb_tamper_auditor.py` | Offline | HTTP `TRACE`/`TRACK`, mixed GET/mutating route, and `app.all()` verb-tampering auditor | Tested |
 | 75 | `postmessage_and_iframe_bridge_auditor.py` | Offline | Deep JS/TS `postMessage` origin, wildcard targetOrigin, and `event.data` DOM-sink auditor | Tested |
+| 76 | `jwt_jwk_confusion_config_auditor.py` | Offline | JWT/JWK algorithm-confusion auditor (mixed RS/HS algs, pubkey HMAC, `jku`/`x5u` fetch, embedded `jwk`) | Tested |
+| 77 | `graphql_persisted_query_apq_auditor.py` | Offline | GraphQL APQ cache-bound and `csrfPrevention: false` config auditor (API4:2023) | Tested |
+| 78 | `api_version_shadow_route_diff_auditor.py` | Offline | OpenAPI v1-vs-v2 regression diff (auth removed, new unauth routes, dropped `429`) | Tested |
+| 79 | `burp_request_smuggling_header_lint.py` | Offline | Raw HTTP RFC 9112 framing linter (CL+TE, duplicate CL/Host, obfuscated TE, bare LF) | Tested |
+| 80 | `csrf_samesite_form_token_correlator.py` | Offline | Correlates HTML POST forms missing CSRF tokens against cookie `SameSite` policy | Tested |
+| 81 | `frontend_oauth_token_storage_auditor.py` | Offline | SPA auditor for OAuth/JWT tokens in Web Storage, `document.cookie`, or `location.hash` | Tested |
+| 82 | `cookie_prefix_compliance_checker.py` | Offline | RFC 6265bis `__Host-` / `__Secure-` cookie-prefix compliance checker (values discarded) | Tested |
+| 83 | `coupon_referral_abuse_code_auditor.py` | Offline | Coupon/promo/referral business-logic auditor (expiry, caps, self-referral, client discount) | Tested |
+| 84 | `subscription_plan_gate_code_auditor.py` | Offline | SaaS plan/tier/feature-gate auditor (client-controlled tier, fail-open `except: return True`) | Tested |
+| 85 | `password_hash_timing_and_truncation_auditor.py` | Offline | Password plaintext compare, weak hash, logging, low bcrypt/PBKDF2 cost auditor | Tested |
+| 86 | `aspnet_dotnet_web_security_auditor.py` | Offline | ASP.NET Core / C# auditor (`BinaryFormatter`, `FromSqlRaw`, CORS, TLS bypass, `Web.config`) | Tested |
+| 87 | `svelte_angular_dom_xss_auditor.py` | Offline | Svelte `{@html}` and Angular `bypassSecurityTrust*`/`[innerHTML]` DOM-XSS auditor | Tested |
+| 88 | `source_map_secret_and_route_auditor.py` | Offline | Offline JS `.map` source-map auditor (`sourcesContent`, privileged routes, redacted secrets) | Tested |
+| 89 | `http_cache_deception_url_pattern_checker.py` | Offline | Offline HAR Web Cache Deception checker (auth cache-hit headers & delimiter/suffix paths) | Tested |
+| 90 | `api_error_leak_har_auditor.py` | Offline | Offline HAR SQL/stack-trace/path/debug-page leak detector (response bodies redacted) | Tested |
+| 91 | `sentinelx_release_health_audit.py` | Offline | Self-auditing toolkit health check (INVENTORY parity, AST syntax, test-file coverage, orphans) | Tested |
