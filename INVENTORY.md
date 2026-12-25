@@ -8,18 +8,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 
 | Category | Directory | Target | Tested | Tested | Planned |
 |---|---|---:|---:|---:|---:|
-| Passive Reconnaissance and Asset Analysis | `scripts/01_passive_recon/` | 20 | 4 | 0 | 16 |
+| Passive Reconnaissance and Asset Analysis | `scripts/01_passive_recon/` | 20 | 6 | 0 | 14 |
 | HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 6 | 0 | 19 |
 | Network and TLS Security Analysis | `scripts/03_network_tls/` | 15 | 3 | 0 | 12 |
 | API Security and OpenAPI Analysis | `scripts/04_api_openapi/` | 25 | 3 | 0 | 22 |
-| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 3 | 0 | 17 |
+| Authentication and Session Security Analysis | `scripts/05_auth_session/` | 20 | 4 | 0 | 16 |
 | JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 2 | 0 | 13 |
-| Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 2 | 0 | 18 |
-| Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 3 | 0 | 17 |
-| Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 2 | 0 | 13 |
-| Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 1 | 0 | 14 |
-| Original Python Security Utilities | `scripts/11_utilities/` | 15 | 1 | 0 | 14 |
-| **Total** | | **205** | **30** | **0** | **175** |
+| Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 5 | 0 | 15 |
+| Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 5 | 0 | 15 |
+| Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 5 | 0 | 10 |
+| Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 3 | 0 | 12 |
+| Original Python Security Utilities | `scripts/11_utilities/` | 15 | 3 | 0 | 12 |
+| **Total** | | **205** | **45** | **0** | **160** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -33,9 +33,9 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 6 | `caa_record_checker.py` | Offline | Analyze exported CAA records against expected CA issuers | Planned |
 | 7 | `ct_log_export_parser.py` | Offline | Deduplicate exported Certificate Transparency JSON into asset candidates | Planned |
 | 8 | `subdomain_exposure_diff.py` | Offline | Diff two passive asset snapshots to highlight newly observed hostnames | Planned |
-| 9 | `robots_txt_auditor.py` | Offline/Scoped | Parse `robots.txt` for sensitive path hints and crawl-policy hygiene | Planned |
+| 9 | `robots_txt_auditor.py` | Offline/Scoped | Parse `robots.txt` for sensitive path hints and crawl-policy hygiene | Tested |
 | 10 | `sitemap_xml_inventory.py` | Offline/Scoped | Safely parse `sitemap.xml` (defused) to extract route inventory | Planned |
-| 11 | `security_txt_validator.py` | Offline/Scoped | Validate RFC 9116 `security.txt` fields, expiry, and contact URIs | Planned |
+| 11 | `security_txt_validator.py` | Offline/Scoped | Validate RFC 9116 `security.txt` fields, expiry, and contact URIs | Tested |
 | 12 | `asn_prefix_classifier.py` | Offline | Classify IP inventories against exported ASN/prefix CSV mappings | Planned |
 | 13 | `whois_expiry_tracker.py` | Offline | Track domain expiry dates from exported WHOIS/RDAP JSON files | Planned |
 | 14 | `reverse_dns_csv_mapper.py` | Offline | Correlate PTR/IP exports to identify stale or mismatched naming | Planned |
@@ -134,7 +134,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 2 | `jwt_structure_auditor.py` | Offline | Audit JWT headers/claims offline without cracking or forging | Tested |
 | 3 | `jwks_key_policy_auditor.py` | Offline | Audit JWKS JSON files for weak keys, missing `kid`, or unsafe `use`/`alg` | Tested |
 | 4 | `oidc_discovery_auditor.py` | Offline/Scoped | Audit `.well-known/openid-configuration` for PKCE, HTTP URLs, weak algs | Planned |
-| 5 | `oauth_flow_config_auditor.py` | Offline | Flag implicit/ROPC grant types, wildcard redirect URIs, and missing PKCE | Planned |
+| 5 | `oauth_flow_config_auditor.py` | Offline | Flag implicit/ROPC grant types, wildcard redirect URIs, and missing PKCE | Tested |
 | 6 | `oauth_redirect_uri_validator.py` | Offline | Inspect redirect URI allowlists for wildcards, HTTP, or open schemes | Planned |
 | 7 | `saml_metadata_auditor.py` | Offline | Safely parse SAML metadata XML (defused) for expiry, SHA-1, HTTP ACS | Planned |
 | 8 | `password_policy_auditor.py` | Offline | Evaluate password policy configs against NIST SP 800-63B / OWASP baselines | Planned |
@@ -177,8 +177,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 |---|---|---|---|---|
 | 1 | `dockerfile_security_linter.py` | Offline | Static Dockerfile security linter (root, `:latest`, secrets, curl\|sh) | Tested |
 | 2 | `docker_compose_auditor.py` | Offline | Audit `docker-compose.yml` for `privileged`, host net, socket mounts | Planned |
-| 3 | `k8s_pod_security_auditor.py` | Offline | Audit Kubernetes YAML against Pod Security Standards (baseline/restricted) | Planned |
-| 4 | `k8s_rbac_auditor.py` | Offline | Flag wildcard verbs/resources and cluster-admin bindings in K8s RBAC YAML | Planned |
+| 3 | `k8s_pod_security_auditor.py` | Offline | Audit Kubernetes YAML against Pod Security Standards (baseline/restricted) | Tested |
+| 4 | `k8s_rbac_auditor.py` | Offline | Flag wildcard verbs/resources and cluster-admin bindings in K8s RBAC YAML | Tested |
 | 5 | `k8s_network_policy_checker.py` | Offline | Identify namespaces/workloads lacking NetworkPolicy ingress/egress rules | Planned |
 | 6 | `k8s_secret_env_auditor.py` | Offline | Check manifests for literal env secrets vs `secretKeyRef`/CSI stores | Planned |
 | 7 | `k8s_ingress_tls_auditor.py` | Offline | Verify Ingress specs enforce TLS, secure annotations, and valid hosts | Planned |
@@ -187,7 +187,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 10 | `terraform_sg_auditor.py` | Offline | Flag `0.0.0.0/0` ingress on admin/DB ports in Terraform configs | Planned |
 | 11 | `terraform_iam_policy_auditor.py` | Offline | Audit IAM JSON/TF policies for `*:*` actions and PassRole risks | Planned |
 | 12 | `terraform_state_secret_checker.py` | Offline | Check `.tfstate` snapshots offline for sensitive attribute key names (redacted) | Planned |
-| 13 | `aws_iam_policy_linter.py` | Offline | Standalone IAM JSON policy auditor with least-privilege findings | Planned |
+| 13 | `aws_iam_policy_linter.py` | Offline | Standalone IAM JSON policy auditor with least-privilege findings | Tested |
 | 14 | `azure_nsg_export_auditor.py` | Offline | Audit exported Azure NSG rule JSON for broad inbound access | Planned |
 | 15 | `gcp_iam_binding_auditor.py` | Offline | Audit exported GCP IAM bindings for `allUsers`/`allAuthenticatedUsers` | Planned |
 | 16 | `github_actions_workflow_auditor.py` | Offline | Audit `.github/workflows/*.yml` for unpinned actions, `pull_request_target`, permissions | Tested |
@@ -203,10 +203,10 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 1 | `secret_pattern_scanner.py` | Offline | Entropy-aware secret scanner with strict redaction and ignore markers | Tested |
 | 2 | `dependency_manifest_auditor.py` | Offline | Parse Python/npm manifests, audit pinning, emit OSV batch queries | Tested |
 | 3 | `python_ast_security_linter.py` | Offline | AST-based Python checks (`eval`, `exec`, `pickle`, `shell=True`, weak hashes) | Tested |
-| 4 | `sql_string_concat_detector.py` | Offline | AST/regex detector for non-parameterized SQL query construction | Planned |
+| 4 | `sql_string_concat_detector.py` | Offline | AST/regex detector for non-parameterized SQL query construction | Tested |
 | 5 | `command_exec_pattern_scanner.py` | Offline | Flag unsafe OS command APIs with non-literal args across Python/JS | Planned |
 | 6 | `path_traversal_sink_auditor.py` | Offline | Flag unvalidated path joins/opens in web handlers (static AST review) | Planned |
-| 7 | `unsafe_deserialization_scanner.py` | Offline | Detect `yaml.load`, `pickle.loads`, `marshal.loads` without safe loaders | Planned |
+| 7 | `unsafe_deserialization_scanner.py` | Offline | Detect `yaml.load`, `pickle.loads`, `marshal.loads` without safe loaders | Tested |
 | 8 | `xml_parser_xxe_config_checker.py` | Offline | Flag stdlib XML parser calls where `defusedxml` is recommended | Planned |
 | 9 | `weak_crypto_usage_scanner.py` | Offline | Detect MD5/SHA1/DES/RC4/ECB usage in source code with context notes | Planned |
 | 10 | `hardcoded_url_ip_scanner.py` | Offline | Find hardcoded plaintext URLs, internal IPs, and debug endpoints in code | Planned |
@@ -226,9 +226,9 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
 | 1 | `finding_deduplicator.py` | Offline | Normalize and deduplicate JSON/SARIF findings preserving provenance | Tested |
-| 2 | `evidence_bundle_manifest.py` | Offline | Package sanitized evidence files with SHA-256 checksums and chain-of-custody | Planned |
-| 3 | `evidence_integrity_verifier.py` | Offline | Verify evidence bundles against SHA-256 manifest to detect tampering | Planned |
-| 4 | `evidence_redactor.py` | Offline | Redact emails, bearer tokens, cookies, and API keys from logs/HAR/JSON | Planned |
+| 2 | `evidence_bundle_manifest.py` | Offline | Package sanitized evidence files with SHA-256 checksums and chain-of-custody | Tested |
+| 3 | `evidence_integrity_verifier.py` | Offline | Verify evidence bundles against SHA-256 manifest to detect tampering | Tested |
+| 4 | `evidence_redactor.py` | Offline | Redact emails, bearer tokens, cookies, and API keys from logs/HAR/JSON | Tested |
 | 5 | `sarif_exporter.py` | Offline | Convert SENTINEL-X JSON reports to OASIS SARIF v2.1.0 | Tested |
 | 6 | `sarif_validator.py` | Offline | Validate SARIF v2.1.0 structural fields and rule references offline | Planned |
 | 7 | `remediation_diff_verifier.py` | Offline | Compare pre-fix vs post-fix scan reports to track resolved/regressed findings | Planned |
@@ -248,8 +248,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 1 | `cwe_risk_prioritizer.py` | Offline | Enrich findings with curated CWE context and rank priority (optional KEV) | Tested |
 | 2 | `cwe_xml_catalog_parser.py` | Offline | Safely parse local MITRE CWE XML catalog dumps (defused) to JSON index | Planned |
 | 3 | `capec_mapping_helper.py` | Offline | Map CWE IDs to high-level CAPEC parent categories using local exports | Planned |
-| 4 | `nvd_json_feed_filter.py` | Offline | Filter saved NIST NVD API v2 JSON responses by product/severity/date | Planned |
-| 5 | `kev_catalog_matcher.py` | Offline | Cross-reference asset CVE inventories against offline CISA KEV JSON | Planned |
+| 4 | `nvd_json_feed_filter.py` | Offline | Filter saved NIST NVD API v2 JSON responses by product/severity/date | Tested |
+| 5 | `kev_catalog_matcher.py` | Offline | Cross-reference asset CVE inventories against offline CISA KEV JSON | Tested |
 | 6 | `epss_csv_enricher.py` | Offline | Enrich CVE lists with EPSS scores from an offline EPSS CSV export | Planned |
 | 7 | `owasp_asvs_coverage_mapper.py` | Offline | Map SENTINEL-X findings to OWASP ASVS verification categories | Planned |
 | 8 | `owasp_api_top10_mapper.py` | Offline | Roll up API findings by OWASP API Security Top 10 (2023) categories | Planned |
@@ -266,7 +266,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
 | 1 | `scope_policy_validator.py` | Offline | Validate `scope.json` policies and test candidate URLs/hosts/categories | Tested |
-| 2 | `url_canonicalizer.py` | Offline | Safely canonicalize URLs, decode safe segments, and strip tracking params | Planned |
+| 2 | `url_canonicalizer.py` | Offline | Safely canonicalize URLs, decode safe segments, and strip tracking params | Tested |
 | 3 | `ip_cidr_toolkit.py` | Offline | Aggregate, subtract, intersect, and classify IP/CIDR lists offline | Planned |
 | 4 | `hash_checksum_verifier.py` | Offline | Compute/verify SHA-256/SHA-512 checksum manifests for downloaded artifacts | Planned |
 | 5 | `entropy_analyzer.py` | Offline | Compute Shannon entropy and charset stats on strings/files for triage | Planned |
@@ -277,6 +277,6 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 10 | `csv_formula_injection_checker.py` | Offline | Audit exported CSV reports for leading `=`, `+`, `-`, `@` spreadsheet formulas | Planned |
 | 11 | `file_magic_mismatch_checker.py` | Offline | Compare file extensions against basic magic-byte signatures | Planned |
 | 12 | `symlink_escape_auditor.py` | Offline | Scan local directories for symlinks resolving outside a root boundary | Planned |
-| 13 | `archive_zip_slip_inspector.py` | Offline | Inspect `.zip`/`.tar` member paths for traversal or bombs without extracting | Planned |
+| 13 | `archive_zip_slip_inspector.py` | Offline | Inspect `.zip`/`.tar` member paths for traversal or bombs without extracting | Tested |
 | 14 | `regex_redos_heuristic_linter.py` | Offline | Flag potentially catastrophic backtracking patterns in regex lists | Planned |
 | 15 | `report_bundle_packager.py` | Offline | Bundle reports, inventory snapshots, and manifests cleanly with checksums | Planned |
