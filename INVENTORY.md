@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Active: 300 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
+# SENTINEL-X Script Inventory (Active: 315 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -20,8 +20,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 91 | 91 | 0 | 0 | 0 |
-| **Total** | | **311** | **300** | **0** | **0** | **11** |
+| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 106 | 106 | 0 | 0 | 0 |
+| **Total** | | **326** | **315** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -303,7 +303,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
 | 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
 
-## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (91 — Defensive/Offline/Static)
+## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (106 — Defensive/Offline/Static)
 
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
@@ -398,3 +398,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 89 | `http_cache_deception_url_pattern_checker.py` | Offline | Offline HAR Web Cache Deception checker (auth cache-hit headers & delimiter/suffix paths) | Tested |
 | 90 | `api_error_leak_har_auditor.py` | Offline | Offline HAR SQL/stack-trace/path/debug-page leak detector (response bodies redacted) | Tested |
 | 91 | `sentinelx_release_health_audit.py` | Offline | Self-auditing toolkit health check (INVENTORY parity, AST syntax, test-file coverage, orphans) | Tested |
+| 92 | `web_cache_proxy_header_misconfig_auditor.py` | Offline | Reverse-proxy cache auditor (`proxy_ignore_headers`, `POST` cache, missing `$host`, `/api/` valid) | Tested |
+| 93 | `graphql_subscription_auth_auditor.py` | Offline | GraphQL WebSocket subscription auth, unscoped topic ID, and Origin/CSWSH auditor | Tested |
+| 94 | `oidc_jwks_rotation_and_cache_auditor.py` | Offline | OIDC/JWKS client caching, rate-limit, excessive clock skew, TLS, and `iss`/`aud` pinning auditor | Tested |
+| 95 | `api_bulk_endpoint_export_auditor.py` | Offline | Bulk export & batch-ID tenant-scope, array-size cap, and CSV formula-injection auditor | Tested |
+| 96 | `pdf_generator_ssrf_html_auditor.py` | Offline | HTML-to-PDF/headless browser SSRF/LFI config auditor (`wkhtmltopdf`, WeasyPrint, Puppeteer, Dompdf) | Tested |
+| 97 | `image_processing_magick_svg_auditor.py` | Offline | ImageMagick/Ghostscript shell, Pillow/sharp pixel-flood, and CairoSVG `unsafe=True` auditor | Tested |
+| 98 | `email_header_injection_smtp_auditor.py` | Offline | Transactional email header CRLF, SMTP TLS bypass, and HTML email interpolation auditor | Tested |
+| 99 | `markdown_rich_text_xss_auditor.py` | Offline | Markdown renderer XSS auditor (`html: true`, `sanitize: false`, `rehypeRaw` without sanitize) | Tested |
+| 100 | `dns_rebinding_ssrf_guard_auditor.py` | Offline | Audits fragile string-only SSRF blocklists and unguarded redirect following (CWE-918) | Tested |
+| 101 | `regex_auth_bypass_and_redos_auditor.py` | Offline | Unanchored URL/origin allowlist regex, unescaped dot, and nested-quantifier ReDoS auditor | Tested |
+| 102 | `prototype_pollution_backend_ast_auditor.py` | Offline | Node.js backend prototype-pollution auditor (`qs` `allowPrototypes`, deep merge, nested assign) | Tested |
+| 103 | `api_graphql_error_formatter_auditor.py` | Offline | GraphQL `maskedErrors: false`, stack-trace return, and raw `variables` logging auditor | Tested |
+| 104 | `nginx_location_alias_traversal_auditor.py` | Offline | Nginx off-by-slash `alias` traversal, `merge_slashes off`, `autoindex`, and `add_header` shadowing | Tested |
+| 105 | `multi_tenant_cache_key_auditor.py` | Offline | Redis/Memcached cache-key tenant/user scoping and unsafe `pickle`/`yaml` deserialization auditor | Tested |
+| 106 | `har_idor_review_queue_builder.py` | Offline | Offline HAR BOLA/IDOR review-queue builder for two-test-account verification (strictly redacted) | Tested |
