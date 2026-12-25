@@ -101,3 +101,23 @@ Design inspirations (original code only):
   - `mahdin70/unixcoder-code-vulnerability-detector`
   - `mrm8488/codebert-base-finetuned-detect-insecure-code`
   - `masterputin/EfficientCodeBERT`
+
+## Live-Verified `armourinfosec` Organization Review (Batch 22 — 2026-12-25)
+
+Checked live via `gh repo list armourinfosec` and `gh api repos/armourinfosec/surfacemap/license` on 2026-12-25.
+**Zero code was copied from any repository** — `armourinfosec/surfacemap` has **no license file (HTTP 404 / unlicensed)**, and the `nexa*` / study repos are training ranges/notes (not copied). All Batch 22 scripts are 100% original defensive offline Python implementations targeting the web/API vulnerability classes highlighted across those catalogs.
+
+| Repository | Stars | Primary Lang | GitHub SPDX | Last Push | Relevance |
+|---|---:|---|---|---|---|
+| `armourinfosec/Secure-PHP-Development` | 76 | N/A (notes) | `NONE` (README notes CC BY 4.0) | 2026-07-23 | PHP LFI/SQLi/XSS hardening themes |
+| `armourinfosec/Secure-WordPress-Administration` | 71 | N/A (notes) | `NONE` (README notes CC BY 4.0) | 2026-07-24 | WordPress config/plugin auditing |
+| `armourinfosec/Offensive-Web-Application-Security` | 39 | N/A (notes) | `NONE` | 2026-08-30 | OWASP WSTG web AppSec taxonomy |
+| `armourinfosec/surfacemap` | 19 | Python | `NONE` (no license file — **no code copied**) | 2026-09-16 | Conceptual model-before-testing offline workflow |
+| `armourinfosec/nexaflow-code-injection-range` | 13 | Python | `NONE` | 2026-12-24 | SpEL / SSTI / multi-protocol API coverage |
+| `armourinfosec/nexamart2-nosqli-range` | 12 | JavaScript | `NONE` | 2026-12-24 | Redis / CouchDB / MongoDB NoSQL coverage |
+| `armourinfosec/nexacorp-xpath-injection-range` | 8 | Python | `NONE` | 2026-12-24 | XPath 1.0 multi-engine coverage |
+| `armourinfosec/nexapress-file-inclusion-range` | 1 | PHP | `NONE` | 2026-12-24 | PHP / Node / JSP Tomcat inclusion coverage |
+| `armourinfosec/nexapass-open-redirect-range` | 1 | Python | `NONE` | 2026-12-24 | Signed-link / redirect integrity coverage |
+| `armourinfosec/nexacloud-host-header-range` | 1 | Python | `NONE` | 2026-12-24 | Host-header proxy routing (HAProxy/Varnish/Nginx) |
+
+Non-web repositories (wireless, Windows/Linux infrastructure & privesc, file-transfer) were intentionally skipped per SENTINEL-X's strict Web App & API focus.

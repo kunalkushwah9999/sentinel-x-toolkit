@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Active: 315 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
+# SENTINEL-X Script Inventory (Active: 330 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -20,8 +20,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 106 | 106 | 0 | 0 | 0 |
-| **Total** | | **326** | **315** | **0** | **0** | **11** |
+| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 121 | 121 | 0 | 0 | 0 |
+| **Total** | | **341** | **330** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -303,7 +303,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
 | 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
 
-## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (106 — Defensive/Offline/Static)
+## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (121 — Defensive/Offline/Static)
 
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
@@ -413,3 +413,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 104 | `nginx_location_alias_traversal_auditor.py` | Offline | Nginx off-by-slash `alias` traversal, `merge_slashes off`, `autoindex`, and `add_header` shadowing | Tested |
 | 105 | `multi_tenant_cache_key_auditor.py` | Offline | Redis/Memcached cache-key tenant/user scoping and unsafe `pickle`/`yaml` deserialization auditor | Tested |
 | 106 | `har_idor_review_queue_builder.py` | Offline | Offline HAR BOLA/IDOR review-queue builder for two-test-account verification (strictly redacted) | Tested |
+| 107 | `offline_attack_surface_modeler.py` | Offline | Original offline web attack-surface & trust-boundary modeler (JSON + Markdown, redacted) | Tested |
+| 108 | `soap_wsdl_security_auditor.py` | Offline | Safe `defusedxml` SOAP/WSDL auditor (HTTP endpoints, rpc/encoded, risky params, WS-Security) | Tested |
+| 109 | `wordpress_config_plugin_security_auditor.py` | Offline | Static WordPress `wp-config.php`/plugin/theme auditor (`WP_DEBUG`, `DB_PASSWORD`, `$wpdb`, REST perms) | Tested |
+| 110 | `spring_spel_ognl_el_sink_auditor.py` | Offline | Static Java SpEL, OGNL, EL, Groovy, and FreeMarker/Velocity expression-injection auditor | Tested |
+| 111 | `redis_couchdb_nosql_sink_auditor.py` | Offline | Static Redis Lua/raw-command/plaintext URL and CouchDB Mango `_find` auditor | Tested |
+| 112 | `jsp_tomcat_include_traversal_auditor.py` | Offline | Static JSP/Servlet/Tomcat include, `RequestDispatcher`, `new File`, and `DefaultServlet` auditor | Tested |
+| 113 | `signed_link_hmac_redirect_auditor.py` | Offline | Static signed-link/magic-link auditor (weak hash, non-const compare, expiry, naive SHA256 MAC) | Tested |
+| 114 | `host_header_routing_config_auditor.py` | Offline | Nginx/HAProxy/Varnish Host-header routing & cache-key auditor (`$http_host`, catch-all, `vcl_hash`) | Tested |
+| 115 | `php_file_inclusion_wrapper_auditor.py` | Offline | Static PHP LFI/RFI & stream-wrapper auditor (`include`, `file_get_contents`, `allow_url_include`) | Tested |
+| 116 | `js_spa_hidden_route_role_extractor.py` | Offline | Offline SPA bundle client-route & privileged-route extractor (RBAC review queue) | Tested |
+| 117 | `xpath_engine_multi_lang_auditor.py` | Offline | Multi-language static XPath 1.0 injection auditor (Python lxml, Java, PHP DOMXPath, C#) | Tested |
+| 118 | `js_beautify_and_sink_context_analyzer.py` | Offline | Safe minified-JS formatter and redacted security-keyword context extractor | Tested |
+| 119 | `well_known_exposure_catalog_auditor.py` | Offline | Offline HAR/JSON HTTP 200 sensitive-path exposure auditor (detects SPA HTML fallbacks) | Tested |
+| 120 | `apache_tomcat_web_xml_auditor.py` | Offline | Safe `defusedxml` Tomcat `web.xml` auditor (cookie flags, timeout, error-pages, method constraints) | Tested |
+| 121 | `api_soap_rest_graphql_inventory_unifier.py` | Offline | Multi-protocol REST (OpenAPI) + GraphQL (SDL) + SOAP (WSDL) unified API inventory builder | Tested |
