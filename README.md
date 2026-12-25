@@ -76,5 +76,6 @@ python3 -m pytest -v
 
 ## Current Status
 
-- **Batch 1 (15 scripts):** Implemented and verified offline/loopback with `pytest` (see [INVENTORY.md](INVENTORY.md)).
-- Remaining batches (190 scripts) are cataloged as `Planned` and will be delivered incrementally with tests.
+- **Batch 1 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13.
+- **Batch 2 (15 scripts):** Tested locally (`pytest`, `compileall`, CLI `--help`); total **30 Tested / 175 Planned** (see [INVENTORY.md](INVENTORY.md)).
+- Remaining batches (175 scripts) are cataloged as `Planned` and will be delivered incrementally with tests.
