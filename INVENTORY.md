@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Active: 224 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
+# SENTINEL-X Script Inventory (Active: 239 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -20,8 +20,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 15 | 15 | 0 | 0 | 0 |
-| **Total** | | **235** | **224** | **0** | **0** | **11** |
+| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 30 | 30 | 0 | 0 | 0 |
+| **Total** | | **250** | **239** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -303,7 +303,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
 | 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
 
-## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (15 — Defensive/Offline/Static)
+## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (30 — Defensive/Offline/Static)
 
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
@@ -322,3 +322,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 13 | `lfi_template_include_auditor.py` | Offline | Static PHP/Node/Python/Ruby dynamic include/sendFile/import sink auditor | Tested |
 | 14 | `cache_deception_config_auditor.py` | Offline | Proxy config & HAR auditor for Web Cache Deception & unkeyed poisoning headers | Tested |
 | 15 | `http_smuggling_proxy_config_auditor.py` | Offline | Nginx/HAProxy/Apache/Envoy HTTP framing & desync-hardening auditor (CWE-444) | Tested |
+| 16 | `dual_entropy_secret_baseline_auditor.py` | Offline | Dual Base64/Hex entropy + keyword secret auditor with SHA-256 baseline suppression (redacted) | Tested |
+| 17 | `python_security_assert_and_cookie_ast.py` | Offline | Python AST web-handler auditor (`assert`, silent `except: pass`, `mark_safe` XSS, `0.0.0.0`) | Tested |
+| 18 | `password_reset_flow_auditor.py` | Offline | Static password-reset ATO auditor (weak tokens, Host poisoning, response leaks, expiry/reuse) | Tested |
+| 19 | `email_verification_logic_auditor.py` | Offline | Static email-verification & email-change ATO auditor (client-controlled flags, re-verify gaps) | Tested |
+| 20 | `session_fixation_rotation_auditor.py` | Offline | Static session-fixation auditor (Python/Express/PHP missing ID rotation on login) | Tested |
+| 21 | `race_condition_db_locking_auditor.py` | Offline | Static TOCTOU / double-spend DB-locking auditor (no concurrent network flooding) | Tested |
+| 22 | `client_side_authz_leak_auditor.py` | Offline | Frontend JS/TS auditor for Web Storage roles, client-only authz gates, and bypass flags | Tested |
+| 23 | `graphql_batching_alias_policy_auditor.py` | Offline | GraphQL server config auditor (batching, introspection, playground, stacktraces, depth limits) | Tested |
+| 24 | `openapi_stateful_link_security_checker.py` | Offline | OpenAPI CRUD auth-skew, item `403`/`404` contract, and dangling `links.operationId` checker | Tested |
+| 25 | `burp_repeater_diff_normalizer.py` | Offline | Burp Repeater raw HTTP response diff normalizer (volatile headers stripped, secrets redacted) | Tested |
+| 26 | `webhook_hmac_signature_auditor.py` | Offline | Inbound webhook HMAC auditor (missing verify, timing-unsafe `==`, raw body, replay window) | Tested |
+| 27 | `cors_origin_regex_bypass_auditor.py` | Offline | Static CORS origin-bypass auditor (substring, prefix, dotless suffix, reflection, `null`) | Tested |
+| 28 | `jwt_verification_code_auditor.py` | Offline | Static JWT verification code auditor (`verify_signature: False`, `none`, `jwt.decode`, `jku`/`kid`) | Tested |
+| 29 | `hf_cwe_patch_diff_analyzer.py` | Offline | Zero-ML analyzer for local `CIRCL/vulnerability-cwe-patch`-schema JSON/JSONL Base64 diffs | Tested |
+| 30 | `burp_sitemap_endpoint_clusterer.py` | Offline | Burp XML/HAR/URL path-template clusterer (`{int}`/`{uuid}`/`{hex24}`, parallel `/v1`/`/v2`, redacted) | Tested |

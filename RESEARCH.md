@@ -55,3 +55,49 @@ No Hugging Face models are included in Batch 1 because deterministic rule-based 
 
 - PortSwigger Web Security Academy — Web Cache Deception: https://portswigger.net/web-security/web-cache-deception
 - OWASP Web Security Testing Guide — Business Logic Testing (`WSTG-BUSL-01` through `WSTG-BUSL-09`): https://owasp.org/www-project-web-security-testing-guide/
+
+## Live-Verified GitHub AppSec Repository Research (Batch 16 — 2026-12-25)
+
+All entries below were checked live via the GitHub CLI (`gh repo view` and `gh api repos/<owner>/<repo>/license`) on 2026-12-25. No code was copied from any repository; all SENTINEL-X scripts are original implementations.
+
+| Repository | Stars | Primary Lang | SPDX License | Last Push | URL |
+|---|---:|---|---|---|---|
+| `projectdiscovery/nuclei` | 34,017 | Go | `MIT` | 2026-12-24 | https://github.com/projectdiscovery/nuclei |
+| `trufflesecurity/trufflehog` | 30,338 | Go | `AGPL-3.0` | 2026-12-24 | https://github.com/trufflesecurity/trufflehog |
+| `MobSF/Mobile-Security-Framework-MobSF` | 22,597 | Python | `GPL-3.0` | 2026-12-23 | https://github.com/MobSF/Mobile-Security-Framework-MobSF |
+| `semgrep/semgrep` | 18,497 | C | `LGPL-2.1` | 2026-12-25 | https://github.com/semgrep/semgrep |
+| `zaproxy/zaproxy` | 16,571 | Java | `Apache-2.0` | 2026-12-23 | https://github.com/zaproxy/zaproxy |
+| `OWASP/mastg` | 13,423 | Python | `CC-BY-SA-4.0` | 2026-12-21 | https://github.com/OWASP/mastg |
+| `OWASP/wstg` | 10,747 | CSS | `CC-BY-SA-4.0` | 2026-12-25 | https://github.com/OWASP/wstg |
+| `PyCQA/bandit` | 8,447 | Python | `Apache-2.0` | 2026-12-13 | https://github.com/PyCQA/bandit |
+| `ticarpi/jwt_tool` | 6,858 | Python | `GPL-3.0` | 2025-05-01 | https://github.com/ticarpi/jwt_tool |
+| `s0md3v/Arjun` | 6,486 | Python | `AGPL-3.0` | 2025-02-20 | https://github.com/s0md3v/Arjun |
+| `Yelp/detect-secrets` | 4,700 | Python | `Apache-2.0` | 2026-04-02 | https://github.com/Yelp/detect-secrets |
+| `GerbenJavado/LinkFinder` | 4,490 | Python | `MIT` | 2024-04-13 | https://github.com/GerbenJavado/LinkFinder |
+| `schemathesis/schemathesis` | 3,936 | Python | `MIT` | 2026-12-25 | https://github.com/schemathesis/schemathesis |
+| `OWASP/API-Security` | 2,439 | Dockerfile | `NOASSERTION` | 2026-09-22 | https://github.com/OWASP/API-Security |
+| `doyensec/inql` | 1,830 | Kotlin | `Apache-2.0` | 2026-12-12 | https://github.com/doyensec/inql |
+| `pypa/pip-audit` | 1,435 | Python | `Apache-2.0` | 2026-12-23 | https://github.com/pypa/pip-audit |
+| `dlint-py/dlint` | 178 | Python | `BSD-3-Clause` | 2026-10-20 | https://github.com/dlint-py/dlint |
+
+Design inspirations (original code only):
+- `Yelp/detect-secrets` (`Apache-2.0`) -> `dual_entropy_secret_baseline_auditor.py` (separate Base64/Hex entropy thresholds, keyword detector, inline allowlists, redacted baseline).
+- `PyCQA/bandit` (`Apache-2.0`) -> `python_security_assert_and_cookie_ast.py` (web-handler `assert`, silent `except: pass`, `mark_safe` XSS, `0.0.0.0`).
+- `doyensec/inql` (`Apache-2.0`) -> `graphql_batching_alias_policy_auditor.py` (defensive server-config audit for batching, introspection, playground, depth/alias limits).
+- `schemathesis/schemathesis` (`MIT`) -> `openapi_stateful_link_security_checker.py` (offline CRUD auth skew and OpenAPI 3.x `links.operationId` validation).
+- `ticarpi/jwt_tool` (`GPL-3.0`) -> `jwt_verification_code_auditor.py` (purely defensive source-code audit; zero forging/cracking).
+
+## Hugging Face Security Datasets & Models Surveyed (Zero ML Dependencies Added)
+
+- Datasets reviewed:
+  - `CIRCL/vulnerability-cwe-patch` — https://huggingface.co/datasets/CIRCL/vulnerability-cwe-patch (fields `id`, `description`, `cwe`, `patches: [{url, patch_text_b64}]`; check dataset card for license before redistributing data). Supported **offline** via stdlib `hf_cwe_patch_diff_analyzer.py`.
+  - `ayshajavd/code-security-vulnerability-dataset`
+  - `CyberNative/Code_Vulnerability_Security_DPO`
+  - `SecCoderX/SecCoderX_Reasoning_Vulnerability_Detection_SFT_Cold_Start_Dataset`
+  - `AlicanKiraz0/All-CVE-Records-Training-Dataset`
+- Models reviewed (not bundled to avoid heavy `torch`/`transformers` dependencies and non-deterministic false positives):
+  - `mahdin70/CodeBERT-VulnCWE`
+  - `mahdin70/codebert-devign-code-vulnerability-detector`
+  - `mahdin70/unixcoder-code-vulnerability-detector`
+  - `mrm8488/codebert-base-finetuned-detect-insecure-code`
+  - `masterputin/EfficientCodeBERT`
