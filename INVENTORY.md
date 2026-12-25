@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Active: 269 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
+# SENTINEL-X Script Inventory (Active: 284 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -20,8 +20,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 60 | 60 | 0 | 0 | 0 |
-| **Total** | | **280** | **269** | **0** | **0** | **11** |
+| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 75 | 75 | 0 | 0 | 0 |
+| **Total** | | **295** | **284** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -303,7 +303,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
 | 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
 
-## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (60 — Defensive/Offline/Static)
+## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (75 — Defensive/Offline/Static)
 
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
@@ -367,3 +367,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 58 | `http_security_txt_and_headers_matrix.py` | Offline | Multi-host HTTP security-header posture matrix and cross-subdomain drift comparator | Tested |
 | 59 | `finding_retest_checklist_generator.py` | Offline | Converts SENTINEL-X JSON/triage bundles into SLA-tagged remediation retest & closure checklists | Tested |
 | 60 | `webapp_pentest_project_orchestrator.py` | Offline | Runs local offline SENTINEL-X auditors into one consolidated redacted `triage_bundle.json` (zero network) | Tested |
+| 61 | `java_spring_web_security_auditor.py` | Offline | Java/Spring Boot auditor (deserialization, CORS wildcard, SQL concat, cmd exec, RestTemplate SSRF, Actuator) | Tested |
+| 62 | `php_laravel_web_security_auditor.py` | Offline | PHP/Laravel auditor (`unserialize`, `eval`, `extract`, raw SQL, Blade `{!! !!}`, `APP_DEBUG`, CORS) | Tested |
+| 63 | `go_http_gin_echo_security_auditor.py` | Offline | Go web/API auditor (`InsecureSkipVerify`, `fmt.Sprintf` SQL, `sh -c`, `ReadHeaderTimeout`, CORS) | Tested |
+| 64 | `ruby_rails_security_auditor.py` | Offline | Ruby on Rails auditor (`YAML.load`, `Marshal.load`, `eval`, `constantize`/`send`, CSRF skip, `URI.open`) | Tested |
+| 65 | `nodejs_express_deser_ssrf_auditor.py` | Offline | Node.js/Express high-impact sink auditor (`eval`, `vm`, `unserialize`, `exec`, outbound SSRF, `res.send`) | Tested |
+| 66 | `xxe_xml_parser_multi_lang_auditor.py` | Offline | Multi-language XXE config auditor (Java factories, Python lxml, PHP `LIBXML_NOENT`, libxmljs, .NET DTD) | Tested |
+| 67 | `crlf_response_splitting_code_auditor.py` | Offline | Multi-language HTTP response-header / CRLF user-input auditor (CWE-113) | Tested |
+| 68 | `content_disposition_download_auditor.py` | Offline | File-download handler auditor (`inline`, dynamic filenames, missing `nosniff`) | Tested |
+| 69 | `subdomain_takeover_cname_offline_checker.py` | Offline | Offline DNS CNAME export reviewer for stale SaaS targets (zero DNS/HTTP probing; `potential`) | Tested |
+| 70 | `graphql_federation_subgraph_auditor.py` | Offline | Apollo Federation / GraphQL subgraph SDL auditor (`@shareable`, `@auth`/`@requiresScopes`) | Tested |
+| 71 | `api_pagination_dos_code_auditor.py` | Offline | API pagination/query-limit upper-bound auditor (`limit`/`page_size`/`take`, API4:2023) | Tested |
+| 72 | `mfa_totp_otp_code_auditor.py` | Offline | MFA/OTP/TOTP auditor (weak PRNG, response leak, timing compare, retry lockout, expiry) | Tested |
+| 73 | `password_change_session_revocation_auditor.py` | Offline | Password-change & MFA-disable step-up auth and session-revocation auditor | Tested |
+| 74 | `http_trace_method_and_verb_tamper_auditor.py` | Offline | HTTP `TRACE`/`TRACK`, mixed GET/mutating route, and `app.all()` verb-tampering auditor | Tested |
+| 75 | `postmessage_and_iframe_bridge_auditor.py` | Offline | Deep JS/TS `postMessage` origin, wildcard targetOrigin, and `event.data` DOM-sink auditor | Tested |
