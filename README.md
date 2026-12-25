@@ -84,4 +84,5 @@ python3 -m pytest -v
 - **Batch 5 (15 scripts):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`1ca7313`).
 - **Batch 6 (15 scripts — 7 Mobile + 8 Web/API):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`e967f51`).
 - **Batch 7 (15 scripts — 8 Mobile + 7 Web/Auth/JS):** Completes **15/15 Mobile (Android & iOS)** scripts; tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`e327308`).
-- **Batch 8 (15 scripts — 2 Recon + 2 HTTP + 4 API + 2 Auth + 3 JS + 2 SAST):** Tested locally (`22 passed`, zero warnings, `compileall`, CLI `--help`); total **120 Tested / 89 Planned / 11 Not Applicable (cloud deferred)** (see [INVENTORY.md](INVENTORY.md)).
+- **Batch 8 (15 scripts — 2 Recon + 2 HTTP + 4 API + 2 Auth + 3 JS + 2 SAST):** Tested locally and verified in GitHub Actions CI across Python 3.11–3.13 (`39c6561`).
+- **Batch 9 (15 scripts — 2 Recon + 3 HTTP + 5 API + 2 Auth + 3 JS):** Tested locally (`20 passed`, zero warnings, `compileall`, CLI `--help`); total **135 Tested / 74 Planned / 11 Not Applicable (cloud deferred)** (see [INVENTORY.md](INVENTORY.md)).
