@@ -1,4 +1,4 @@
-# SENTINEL-X Script Inventory (Active: 239 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
+# SENTINEL-X Script Inventory (Active: 254 Web/App/API/Mobile/Elite Scripts; 11 Cloud Deferred)
 
 Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Applicable`.
 
@@ -20,8 +20,8 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 15 | 0 | 0 | 0 |
 | Original Python Security Utilities | `scripts/11_utilities/` | 15 | 15 | 0 | 0 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 30 | 30 | 0 | 0 | 0 |
-| **Total** | | **250** | **239** | **0** | **0** | **11** |
+| SENTINEL-X Elite — Web, API, Burp & Business Logic (Defensive) | `scripts/13_web_api_elite/` | 45 | 45 | 0 | 0 | 0 |
+| **Total** | | **265** | **254** | **0** | **0** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -303,7 +303,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 14 | `mobile_pinning_config_checker.py` | Offline | Review TrustKit/OkHttp/Alamofire certificate-pinning snippets offline | Tested |
 | 15 | `react_native_flutter_config_auditor.py` | Offline | Audit `app.json`/`pubspec.yaml`/RN configs for cleartext, debug, and secret keys | Tested |
 
-## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (30 — Defensive/Offline/Static)
+## 13. SENTINEL-X Elite — Web App, API, Burp & Business Logic (45 — Defensive/Offline/Static)
 
 | # | Script | Mode | Purpose | Status |
 |---|---|---|---|---|
@@ -337,3 +337,18 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 28 | `jwt_verification_code_auditor.py` | Offline | Static JWT verification code auditor (`verify_signature: False`, `none`, `jwt.decode`, `jku`/`kid`) | Tested |
 | 29 | `hf_cwe_patch_diff_analyzer.py` | Offline | Zero-ML analyzer for local `CIRCL/vulnerability-cwe-patch`-schema JSON/JSONL Base64 diffs | Tested |
 | 30 | `burp_sitemap_endpoint_clusterer.py` | Offline | Burp XML/HAR/URL path-template clusterer (`{int}`/`{uuid}`/`{hex24}`, parallel `/v1`/`/v2`, redacted) | Tested |
+| 31 | `oauth_oidc_code_flow_auditor.py` | Offline | Static OAuth 2.0 / OIDC code-flow auditor (`state`, PKCE, `nonce`, implicit, query/log token leaks) | Tested |
+| 32 | `mass_assignment_orm_auditor.py` | Offline | Multi-language ORM/schema mass-assignment auditor (Django, Pydantic, Mongoose, Prisma, Rails, Laravel) | Tested |
+| 33 | `file_upload_handler_auditor.py` | Offline | Static file-upload auditor (client filename/MIME trust, active ext, zip-slip, size/ext caps) | Tested |
+| 34 | `idor_parameter_binding_ast_auditor.py` | Offline | Python AST auditor for Flask/FastAPI/Django routes binding object IDs without ownership checks | Tested |
+| 35 | `graphql_resolver_authz_auditor.py` | Offline | GraphQL resolver authz, raw-arg ORM forwarding, and client object/tenant ID scoping auditor | Tested |
+| 36 | `websocket_auth_origin_code_auditor.py` | Offline | Server-side WebSocket CSWSH Origin, handshake auth, and room-join membership auditor | Tested |
+| 37 | `nextjs_react_server_action_auditor.py` | Offline | Next.js / React App Router auditor (Server Actions, `dangerouslySetInnerHTML`, `NEXT_PUBLIC_` secrets, redirects) | Tested |
+| 38 | `spring_express_middleware_order_auditor.py` | Offline | Express middleware-ordering, `trust proxy`, dotfiles/root static, and Spring Security config auditor | Tested |
+| 39 | `saml_assertion_code_auditor.py` | Offline | Static SAML/SSO consumer auditor (`strict`, signed assertions, `InResponseTo`, audience, SHA-1) | Tested |
+| 40 | `payment_webhook_amount_integrity_auditor.py` | Offline | Static checkout/payment integrity auditor (client amounts, redirect status trust, idempotency, bounds) | Tested |
+| 41 | `cache_key_poisoning_code_auditor.py` | Offline | Static unkeyed forwarding-header & URL/method override header auditor (cache poisoning / ACL bypass) | Tested |
+| 42 | `rate_limit_auth_route_auditor.py` | Offline | Static route auditor flagging sensitive auth/OTP/reset/coupon endpoints lacking visible rate limiters | Tested |
+| 43 | `csp_nonce_and_dom_xss_sink_correlator.py` | Offline | Correlates weakened CSP `script-src` policies with React/Vue/Angular/Jinja/EJS/HBS raw-HTML sinks | Tested |
+| 44 | `agent_triage_bundle_builder.py` | Offline | Merges SENTINEL-X JSON/SARIF reports into a secret-scrubbed, prioritized, AI/CI-ready triage bundle | Tested |
+| 45 | `burp_issue_to_sentinelx_converter.py` | Offline | Safe `defusedxml` Burp XML `<issues>` converter to normalized redacted SENTINEL-X JSON (`potential`) | Tested |
