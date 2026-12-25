@@ -8,7 +8,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 
 | Category | Directory | Target | Tested | Implemented | Planned | N/A |
 |---|---|---:|---:|---:|---:|---:|
-| Passive Reconnaissance and Asset Analysis | `scripts/01_passive_recon/` | 20 | 12 | 0 | 8 | 0 |
+| Passive Reconnaissance and Asset Analysis | `scripts/01_passive_recon/` | 20 | 20 | 0 | 0 | 0 |
 | HTTP and Web Security Checks | `scripts/02_http_web/` | 25 | 25 | 0 | 0 | 0 |
 | Network and TLS Security Analysis | `scripts/03_network_tls/` | 15 | 6 | 0 | 9 | 0 |
 | API Security and OpenAPI Analysis | `scripts/04_api_openapi/` | 25 | 25 | 0 | 0 | 0 |
@@ -16,11 +16,11 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | JavaScript and Frontend Security Analysis | `scripts/06_js_frontend/` | 15 | 15 | 0 | 0 | 0 |
 | Cloud and Infrastructure Configuration Auditing | `scripts/07_cloud_infra/` | 20 | 9 | 0 | 0 | 11 |
 | Source Code, Dependency and Secret Analysis | `scripts/08_source_deps_secrets/` | 20 | 20 | 0 | 0 | 0 |
-| Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 9 | 0 | 6 | 0 |
+| Vulnerability Validation and Evidence Collection | `scripts/09_validation_evidence/` | 15 | 15 | 0 | 0 | 0 |
 | Security Intelligence, CWE and Risk Analysis | `scripts/10_intel_cwe_risk/` | 15 | 4 | 0 | 11 | 0 |
-| Original Python Security Utilities | `scripts/11_utilities/` | 15 | 5 | 0 | 10 | 0 |
+| Original Python Security Utilities | `scripts/11_utilities/` | 15 | 6 | 0 | 9 | 0 |
 | Mobile Application Security (Android & iOS) | `scripts/12_mobile_security/` | 15 | 15 | 0 | 0 | 0 |
-| **Total** | | **220** | **165** | **0** | **44** | **11** |
+| **Total** | | **220** | **180** | **0** | **29** | **11** |
 
 ## 1. Passive Reconnaissance and Asset Analysis (20)
 
@@ -30,22 +30,22 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 2 | `dns_zone_file_auditor.py` | Offline | Audit BIND/zone files for dangling CNAMEs, wildcard records, and TTL hygiene | Tested |
 | 3 | `spf_record_analyzer.py` | Offline | Parse SPF TXT records for lookup limits, `+all`, and syntax issues | Tested |
 | 4 | `dmarc_policy_analyzer.py` | Offline | Evaluate DMARC records for enforcement level, alignment, and reporting URIs | Tested |
-| 5 | `dkim_selector_auditor.py` | Offline | Inspect exported DKIM public key records for key length and validity | Planned |
-| 6 | `caa_record_checker.py` | Offline | Analyze exported CAA records against expected CA issuers | Planned |
+| 5 | `dkim_selector_auditor.py` | Offline | Inspect exported DKIM public key records for key length and validity | Tested |
+| 6 | `caa_record_checker.py` | Offline | Analyze exported CAA records against expected CA issuers | Tested |
 | 7 | `ct_log_export_parser.py` | Offline | Deduplicate exported Certificate Transparency JSON into asset candidates | Tested |
 | 8 | `subdomain_exposure_diff.py` | Offline | Diff two passive asset snapshots to highlight newly observed hostnames | Tested |
 | 9 | `robots_txt_auditor.py` | Offline/Scoped | Parse `robots.txt` for sensitive path hints and crawl-policy hygiene | Tested |
 | 10 | `sitemap_xml_inventory.py` | Offline/Scoped | Safely parse `sitemap.xml` (defused) to extract route inventory | Tested |
 | 11 | `security_txt_validator.py` | Offline/Scoped | Validate RFC 9116 `security.txt` fields, expiry, and contact URIs | Tested |
-| 12 | `asn_prefix_classifier.py` | Offline | Classify IP inventories against exported ASN/prefix CSV mappings | Planned |
-| 13 | `whois_expiry_tracker.py` | Offline | Track domain expiry dates from exported WHOIS/RDAP JSON files | Planned |
-| 14 | `reverse_dns_csv_mapper.py` | Offline | Correlate PTR/IP exports to identify stale or mismatched naming | Planned |
-| 15 | `cloud_cname_pattern_mapper.py` | Offline | Identify cloud-service CNAME ownership patterns from DNS exports | Planned |
+| 12 | `asn_prefix_classifier.py` | Offline | Classify IP inventories against exported ASN/prefix CSV mappings | Tested |
+| 13 | `whois_expiry_tracker.py` | Offline | Track domain expiry dates from exported WHOIS/RDAP JSON files | Tested |
+| 14 | `reverse_dns_csv_mapper.py` | Offline | Correlate PTR/IP exports to identify stale or mismatched naming | Tested |
+| 15 | `cloud_cname_pattern_mapper.py` | Offline | Identify cloud-service CNAME ownership patterns from DNS exports | Tested |
 | 16 | `http_archive_asset_miner.py` | Offline | Extract unique hosts, origins, and routes from HAR files | Tested |
 | 17 | `url_parameter_inventory.py` | Offline | Normalize and inventory unique query/path parameters from URL lists | Tested |
 | 18 | `tech_fingerprint_log_analyzer.py` | Offline | Summarize Server/X-Powered-By banners from captured header logs | Tested |
-| 19 | `asset_criticality_tagger.py` | Offline | Tag assets by tier, environment, and exposure using rule YAML/JSON | Planned |
-| 20 | `scope_overlap_detector.py` | Offline | Detect overlaps and gaps across multiple assessment scope policies | Planned |
+| 19 | `asset_criticality_tagger.py` | Offline | Tag assets by tier, environment, and exposure using rule YAML/JSON | Tested |
+| 20 | `scope_overlap_detector.py` | Offline | Detect overlaps and gaps across multiple assessment scope policies | Tested |
 
 ## 2. HTTP and Web Security Checks (25)
 
@@ -234,13 +234,13 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 | 6 | `sarif_validator.py` | Offline | Validate SARIF v2.1.0 structural fields and rule references offline | Tested |
 | 7 | `remediation_diff_verifier.py` | Offline | Compare pre-fix vs post-fix scan reports to track resolved/regressed findings | Tested |
 | 8 | `false_positive_suppression_manager.py` | Offline | Apply versioned, expiring suppression rules with mandatory rationale | Tested |
-| 9 | `finding_confidence_scorer.py` | Offline | Recompute evidence-backed confidence ratings without inflating unverified items | Planned |
-| 10 | `reproduction_note_validator.py` | Offline | Lint finding JSON entries for complete scope, steps, impact, and remediation fields | Planned |
-| 11 | `http_capture_normalizer.py` | Offline | Normalize raw HTTP req/res captures into redacted JSON evidence objects | Planned |
+| 9 | `finding_confidence_scorer.py` | Offline | Recompute evidence-backed confidence ratings without inflating unverified items | Tested |
+| 10 | `reproduction_note_validator.py` | Offline | Lint finding JSON entries for complete scope, steps, impact, and remediation fields | Tested |
+| 11 | `http_capture_normalizer.py` | Offline | Normalize raw HTTP req/res captures into redacted JSON evidence objects | Tested |
 | 12 | `baseline_regression_gate.py` | Offline | CI gate exiting non-zero only on net-new findings vs approved baseline | Tested |
-| 13 | `finding_sla_tracker.py` | Offline | Compute overdue remediation status from finding timestamps and SLA policy | Planned |
-| 14 | `synthetic_data_fixture_checker.py` | Offline | Verify test-evidence fixtures contain no real-looking PII or live credentials | Planned |
-| 15 | `report_markdown_renderer.py` | Offline | Render deduplicated SENTINEL-X JSON reports into clean Markdown summaries | Planned |
+| 13 | `finding_sla_tracker.py` | Offline | Compute overdue remediation status from finding timestamps and SLA policy | Tested |
+| 14 | `synthetic_data_fixture_checker.py` | Offline | Verify test-evidence fixtures contain no real-looking PII or live credentials | Tested |
+| 15 | `report_markdown_renderer.py` | Offline | Render deduplicated SENTINEL-X JSON reports into clean Markdown summaries | Tested |
 
 ## 10. Security Intelligence, CWE and Risk Analysis (15)
 
@@ -268,7 +268,7 @@ Status definitions: `Planned` | `Implemented` | `Tested` | `Needs Fix` | `Not Ap
 |---|---|---|---|---|
 | 1 | `scope_policy_validator.py` | Offline | Validate `scope.json` policies and test candidate URLs/hosts/categories | Tested |
 | 2 | `url_canonicalizer.py` | Offline | Safely canonicalize URLs, decode safe segments, and strip tracking params | Tested |
-| 3 | `ip_cidr_toolkit.py` | Offline | Aggregate, subtract, intersect, and classify IP/CIDR lists offline | Planned |
+| 3 | `ip_cidr_toolkit.py` | Offline | Aggregate, subtract, intersect, and classify IP/CIDR lists offline | Tested |
 | 4 | `hash_checksum_verifier.py` | Offline | Compute/verify SHA-256/SHA-512 checksum manifests for downloaded artifacts | Planned |
 | 5 | `entropy_analyzer.py` | Offline | Compute Shannon entropy and charset stats on strings/files for triage | Planned |
 | 6 | `base64_safe_inspector.py` | Offline | Safely decode and classify Base64/Base64url blobs with size limits | Planned |
